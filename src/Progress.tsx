@@ -1,0 +1,14 @@
+import {useState,useEffect} from 'react';
+import {deck} from './Review';import {strength} from './reviewLogic';import type {Entry} from './events';import {stopAudio,speak} from '../packages/voice';
+import './wall.css';
+const sizes=[300,200,500,1000,1600,1800,5600];
+export function Progress({events}:{events:Entry[]}){
+ const [pick,set]=useState(0);const [error,warn]=useState(false);useEffect(()=>stopAudio,[]);
+ const values=deck.map(w=>strength(events,w.id));const known=values.filter(x=>x>=2).length;const word=deck[pick];
+ function show(i:number){set(i);warn(false);stopAudio();const sound=deck[i].sound;if(sound)void speak(sound).then(r=>warn(r==='failed'))}
+ return <section className="panel wall"><small>PROGRESS MAP</small><h2>Your word grove</h2><p>Two remembered reviews turn a word green. Tap a square to explore.</p>
+ <button className="selected" onClick={()=>show(pick)}><strong lang="zh-Hans">{word.simplified}</strong><span>{word.pinyin} · {word.english}<br/><small>{error?'Retry audio':word.sound?'Tap to listen':'Reading only'}</small></span></button>
+ <div className="browse"><button className="small" disabled={!pick} onClick={()=>show(pick-1)}>Previous</button><b>{pick+1} / 300</b><button className="small" disabled={pick===299} onClick={()=>show(pick+1)}>Next</button></div>
+ {sizes.map((size,i)=><article key={i}><div className="readout"><b>HSK {i===6?'7–9':i+1} · {size.toLocaleString('en')} words</b><span>{i?'0% known · Coming soon':`${known} / 300 · ${+(known/3).toFixed(1)}% known`}</span></div>
+ {i?<svg role="img" aria-label={`${size} future words`} viewBox={`0 0 1000 ${size/10}`}><defs><pattern id={'s'+i} width="10" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="1.6" fill="#c8d1c8"/></pattern></defs><rect width="100%" height="100%" fill={`url(#s${i})`}/></svg>:<div className="pixels">{values.map((v,n)=><button key={n} title={deck[n].simplified} aria-label={`${deck[n].simplified}, ${v} recall points`} tabIndex={pick===n?0:-1} aria-pressed={pick===n} onClick={()=>show(n)} style={{background:['#dbe2c9','#a0d988','#48af66','#107359'][Math.min(3,v)]}}/>)}</div>}</article>)}</section>
+}

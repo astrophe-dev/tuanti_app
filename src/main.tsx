@@ -7,6 +7,7 @@ const games=['Rain of Sounds','Introduce Yourself','The Guide','Resto-Shop','Del
 type Page='home'|'levels'|'world'|'rain'|'review'|'progress';
 import {Rain} from './Rain';
 import {Review} from './Review';
+import {Progress} from './Progress';
 import {Journal} from './store';
 import type {Log} from './events';
 function App(log:Log){
@@ -17,7 +18,7 @@ function App(log:Log){
  <main key={page} tabIndex={-1} className={page}>{page==='home'?<div className="lobby"><section><h1>HSK <em>Grove</em></h1><p>Grow your Mandarin, one game at a time.</p><nav><button className="primary" onClick={()=>go('levels')}><Icon name="play"/>Play</button><button onClick={()=>go('review')}><Icon name="book"/>Review</button><button onClick={()=>go('progress')}><Icon name="grid"/>Progress map</button></nav></section><div className="islet"><div className="ground"/><Panda/><i>✦</i><i>✦</i></div></div>:
  page==='levels'?<section className="panel narrow"><small>PLAY</small><h2>Choose your level</h2><div className="list">{levels.map((l,i)=><button key={l} disabled={i!==0} className={!i?'primary':''} onClick={()=>go('world')}>HSK {l} <span>{i?'Coming soon':'300 words'}</span><Icon name={i?'lock':'next'}/></button>)}</div></section>:
  page==='world'?<section className="panel"><small>HSK 1 • 8 GAMES</small><h2>The bamboo trail</h2><div className="trail">{games.map((game,i)=><button key={game} disabled={i>0} className={!i?'primary':''} onClick={()=>go('rain')}><b>{i+1}</b>{game}<Icon name={i?'lock':'rain'}/></button>)}</div></section>:
- page==='rain'?<Rain {...log}/>:page==='review'?<Review {...log}/>: <section className="panel"><h2>{page}</h2></section>}</main>
+ page==='rain'?<Rain {...log}/>:page==='review'?<Review {...log}/>: <Progress events={log.events}/>}</main>
  {page==='home'&&<footer><button className="bare" onClick={()=>setInfo('Tuántuan by the HSK Grove team. Mandarin syllables: 數位發展部, CNS11643 / dataset 5961, Open Government Data License 1.0, via carr-engineering. Community vocabulary, pending native review.')}>Credits</button></footer>}
  {info&&<dialog ref={el=>{if(el&&!el.open)el.showModal()}} onClose={()=>setInfo('')}><p>{info}</p><form method="dialog"><button>Close</button></form></dialog>}</>
 }
