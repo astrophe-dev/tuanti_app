@@ -2,6 +2,8 @@ import { parse } from "csv-parse/sync";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { z } from "zod";
 import { stages, marked } from "../src/rounds.ts";
+import { intro, guideIds } from "../src/night/cues.ts";
+import { countries } from "../src/profile.ts";
 import { distinctRecordings } from "./recordings.ts";
 import { filename, validateAudio } from "../packages/voice/files.ts";
 const pools = {
@@ -54,19 +56,49 @@ export function catalogue() {
     if (!/^[a-z]+[1-5]$/.test(id) || !pair(id)) continue;
     lookup.set(marked(id), id);
   }
-  const deck = words.map((w) => ({
-    ...w,
-    sound:
+  const deck = words.map((w) => {
+    const sound =
       w.simplified.length === 1
         ? (lookup.get(w.pinyin.toLowerCase().normalize("NFC").split("/")[0]) ??
           null)
-        : null,
-  }));
+        : null;
+    return { ...w, sound, clip: sound ? null : `words/${w.id}.mp3` };
+  });
+  const wordClips = readdirSync("content/voice/words")
+    .filter((f) => /^\d+\.mp3$/.test(f))
+    .map((f) => `words/${f}`);
+  const lineClips = readdirSync("content/voice/lines")
+    .filter((f) => /^[a-z0-9-]+\.mp3$/.test(f))
+    .map((f) => `lines/${f}`);
+  const expectedWords = new Set(
+    deck.flatMap((w) => (w.clip ? [w.clip] : [])),
+  );
+  if (
+    wordClips.length !== expectedWords.size ||
+    wordClips.some((c) => !expectedWords.has(c))
+  )
+    throw Error("Word clip set does not match the words without recordings");
+  const expectedLines = new Set([
+    ...guideIds.map((id) => `lines/guide-${id}.mp3`),
+    ...intro
+      .filter(
+        ({ id, before = [], after = [] }) =>
+          id !== 91 && (before.length || after.length),
+      )
+      .map(({ id }) => `lines/intro-${id}.mp3`),
+    ...Array.from({ length: 90 }, (_, i) => `lines/age-${i + 10}.mp3`),
+    ...countries.map((_, i) => `lines/nat-${i}.mp3`),
+  ]);
+  if (
+    lineClips.length !== expectedLines.size ||
+    lineClips.some((c) => !expectedLines.has(c))
+  )
+    throw Error("Sentence clip set does not match the scripts");
   const clips = new Set([
     ...sounds,
     ...deck.flatMap((w) => (w.sound ? [w.sound] : [])),
   ]);
   validateAudio(deck);
   distinctRecordings(clips);
-  return { deck, clips, sounds };
+  return { deck, clips, sounds, wordClips, lineClips };
 }

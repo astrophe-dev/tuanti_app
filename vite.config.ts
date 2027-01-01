@@ -6,7 +6,7 @@ export default defineConfig(({ command, mode }) => {
   const key = loadEnv(mode, process.cwd(), "VITE_").VITE_CLERK_PUBLISHABLE_KEY;
   if (key && !key.startsWith(mode === "production" ? "pk_live_" : "pk_test_"))
     throw Error("Clerk instance does not match build mode");
-  const { deck, clips } = catalogue();
+  const { deck, clips, wordClips, lineClips } = catalogue();
   return {
     publicDir: command === "build" ? false : "public",
     define: { __DECK__: JSON.stringify(deck) },
@@ -26,17 +26,23 @@ export default defineConfig(({ command, mode }) => {
       {
         name: "approved-clips",
         apply: "build",
-        generateBundle() {
-          for (const id of clips)
-            for (const n of [1, 2]) {
-              const fileName = `audio/${n}/${filename(id)}`;
-              this.emitFile({
-                type: "asset",
-                fileName,
-                source: readFileSync(`content/voice/${n}/${filename(id)}`),
-              });
-            }
-        },
+      generateBundle() {
+        for (const id of clips)
+          for (const n of [1, 2]) {
+            const fileName = `audio/${n}/${filename(id)}`;
+            this.emitFile({
+              type: "asset",
+              fileName,
+              source: readFileSync(`content/voice/${n}/${filename(id)}`),
+            });
+          }
+        for (const clip of [...wordClips, ...lineClips])
+          this.emitFile({
+            type: "asset",
+            fileName: `audio/${clip}`,
+            source: readFileSync(`content/voice/${clip}`),
+          });
+      },
       },
     ],
     build: {

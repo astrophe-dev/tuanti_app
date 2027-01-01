@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { mandarin, pronounce, stopAudio } from "../packages/voice";
+import { mandarin, pronounce, stopAudio, playClip } from "../packages/voice";
 import { Icon } from "./Art";
 export function useDeviceVoice() {
   const [ready, set] = useState(() => !!mandarin());
@@ -15,17 +15,19 @@ export function useDeviceVoice() {
 export function Listen({
   text,
   sound = null,
+  clip = null,
 }: {
   text: string;
   sound?: string | null;
+  clip?: string | null;
 }) {
   const available = useDeviceVoice();
   const [state, set] = useState("");
   useEffect(() => {
     set("");
     return stopAudio;
-  }, [text]);
-  if (!sound && !available)
+  }, [text, clip]);
+  if (!sound && !clip && !available)
     return (
       <span className="voiceNote">
         Reading only · install a local Mandarin voice for synthetic speech
@@ -37,12 +39,19 @@ export function Listen({
       disabled={state === "Playing…"}
       onClick={async () => {
         set("Playing…");
-        const r = await pronounce({ sound, simplified: text });
+        const r = clip
+          ? await playClip(clip)
+          : await pronounce({ sound, simplified: text });
         set(r === "failed" ? "Retry audio" : "");
       }}
     >
       <Icon name="sound" />
-      {state || (sound ? "Listen" : "Synthetic voice · device")}
+      {state ||
+        (sound
+          ? "Listen"
+          : clip
+            ? "Listen · synthetic"
+            : "Synthetic voice · device")}
     </button>
   );
 }

@@ -20,9 +20,9 @@ export function Progress({ events }: { events: Entry[] }) {
     set(i);
     warn(false);
     stopAudio();
-    const sound = deck[i].sound;
-    if (sound || local)
-      void pronounce(deck[i]).then((r) => warn(r === "failed"));
+    const w = deck[i];
+    if (w.sound || w.clip || local)
+      void pronounce(w).then((r) => warn(r === "failed"));
   }
   return (
     <section className="panel wall">
@@ -37,7 +37,7 @@ export function Progress({ events }: { events: Entry[] }) {
       )}
       <button
         className="selected"
-        disabled={!word.sound && !local}
+        disabled={!word.sound && !word.clip && !local}
         onClick={() => show(pick)}
       >
         <strong lang="zh-Hans">{word.simplified}</strong>
@@ -49,9 +49,11 @@ export function Progress({ events }: { events: Entry[] }) {
               ? "Retry audio"
               : word.sound
                 ? "Tap to listen"
-                : local
-                  ? "Synthetic voice · device only"
-                  : "Reading only · no local Mandarin voice"}
+                : word.clip
+                  ? "Tap to listen · synthetic"
+                  : local
+                    ? "Synthetic voice · device only"
+                    : "Reading only · no local Mandarin voice"}
           </small>
         </span>
       </button>

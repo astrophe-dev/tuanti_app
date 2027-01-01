@@ -168,6 +168,8 @@ function request(
 ): Case {
   return { id, line, roles, note };
 }
+// Cases that ask a full spoken question built from the deck.
+export const guideIds = [123, 58, 92, 31, 154, 143, 156, 87, 3, 114, 48, 153];
 // Badges give evidence. People are never identified by guessed gender, age or appearance.
 export const cases: Case[] = [
   request(

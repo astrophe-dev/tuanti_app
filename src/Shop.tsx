@@ -390,7 +390,11 @@ function Line({
               <span>
                 {item(lookup).pinyin} · {item(lookup).english}
               </span>
-              <Listen text={title(lookup)} sound={item(lookup).sound} />
+              <Listen
+                text={title(lookup)}
+                sound={item(lookup).sound}
+                clip={item(lookup).clip}
+              />
               <button onClick={() => show(null)}>Close</button>
             </div>
           )}
@@ -466,7 +470,7 @@ export default function Shop({
                 <span>
                   {item(n).pinyin} · {item(n).english}
                 </span>
-                <Listen text={title(n)} sound={item(n).sound} />
+                <Listen text={title(n)} sound={item(n).sound} clip={item(n).clip} />
               </div>
             ))}
           </div>

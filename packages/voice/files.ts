@@ -1,21 +1,13 @@
 // The approved CNS11643 pack uses WAV for these neutral syllables, MP3 otherwise.
 const wav = new Set(["ma5", "ba5", "shi5", "de5", "le5", "men5", "ne5"]);
 export const filename = (id: string) => id + (wav.has(id) ? ".wav" : ".mp3");
-export const fallbackIds = new Set([
-  3, 5, 8, 9, 14, 15, 19, 22, 24, 26, 27, 28, 31, 34, 35, 36, 37, 38, 40, 43,
-  45, 47, 48, 51, 52, 53, 54, 56, 57, 58, 62, 63, 68, 69, 70, 72, 73, 74, 75,
-  83, 84, 87, 90, 92, 93, 94, 96, 98, 100, 101, 102, 107, 114, 120, 121, 122,
-  123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 137, 138, 139, 140,
-  141, 143, 147, 148, 151, 153, 154, 155, 156, 157, 158, 159, 161, 166, 168,
-  171, 174, 176, 177, 178, 179, 182, 183, 185, 186, 189, 191, 193, 195, 197,
-  201, 203, 205, 208, 210, 211, 213, 216, 217, 220, 222, 224, 225, 227, 228,
-  229, 230, 231, 232, 235, 236, 237, 238, 241, 243, 244, 245, 246, 248, 249,
-  250, 255, 256, 257, 258, 259, 260, 261, 262, 264, 265, 266, 271, 274, 275,
-  276, 277, 280, 281, 282, 283, 284, 286, 288, 289, 290, 291, 292, 293, 295,
-  297, 300,
-]);
-export function validateAudio(words: { id: number; sound: string | null }[]) {
+// Every deck word carries either a recorded syllable (sound) or a bundled
+// synthetic clip (clip), never both and never neither. Tone training and the
+// practice exam still accept recorded syllables only.
+export function validateAudio(
+  words: { id: number; sound: string | null; clip: string | null }[],
+) {
   for (const w of words)
-    if (!w.sound !== fallbackIds.has(w.id))
-      throw Error(`Undeclared audio gap or stale fallback: ${w.id}`);
+    if (Boolean(w.sound) === Boolean(w.clip))
+      throw Error(`Undeclared audio gap or duplicate clip: ${w.id}`);
 }

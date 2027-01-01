@@ -88,7 +88,7 @@ function Card({ events, record, word }: Log & { word: Word }) {
   const turn = reviews(events).filter((e) => e.word === word.id).length + 1;
   useEffect(() => stopAudio, []);
   async function listen() {
-    if (!word.sound && !local) return;
+    if (!word.sound && !word.clip && !local) return;
     setSound("playing");
     const result = await pronounce(word);
     if (result !== "cancelled") setSound(result);
@@ -109,7 +109,7 @@ function Card({ events, record, word }: Log & { word: Word }) {
           <>
             <button
               className="hanzi"
-              disabled={shown && !word.sound && !local}
+              disabled={shown && !word.sound && !word.clip && !local}
               lang="zh-Hans"
               onClick={shown ? () => void listen() : flip}
             >
@@ -132,7 +132,7 @@ function Card({ events, record, word }: Log & { word: Word }) {
                 {!level && (
                   <button
                     className="hint"
-                    disabled={!word.sound && !local}
+                    disabled={!word.sound && !word.clip && !local}
                     onClick={() => void listen()}
                   >
                     {word.pinyin}
@@ -162,8 +162,11 @@ function Card({ events, record, word }: Log & { word: Word }) {
             </div>
           </>
         )}
-        {!word.sound && local && <small>Synthetic voice · device only</small>}
-        {word.sound || local ? (
+        {word.clip && <small>Synthetic voice</small>}
+        {!word.sound && !word.clip && local && (
+          <small>Synthetic voice · device only</small>
+        )}
+        {word.sound || word.clip || local ? (
           <button
             className="small"
             onClick={() => void listen()}
@@ -176,7 +179,9 @@ function Card({ events, record, word }: Log & { word: Word }) {
                 ? "Retry audio"
                 : sound === "heard"
                   ? "Replay"
-                  : "Listen"}
+                  : word.clip
+                    ? "Listen · synthetic"
+                    : "Listen"}
           </button>
         ) : (
           <small>Reading only · no local Mandarin voice</small>

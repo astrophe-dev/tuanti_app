@@ -50,6 +50,7 @@ export function phrases(profile: Profile, deck: Word[]) {
   return {
     alias,
     age: profile.age ?? 23,
+    countryIndex: profile.country ?? 4,
     years: age.map((n) => pick(n).simplified).join(""),
     ageReading: age.map((n) => pick(n).pinyin).join(" "),
     country: country[0],

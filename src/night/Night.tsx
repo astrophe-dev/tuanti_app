@@ -13,7 +13,7 @@ import {
   phrases,
   type Profile,
 } from "../profile";
-import { intro, cases, progress, shuffled, type Game } from "./cues";
+import { intro, cases, guideIds, progress, shuffled, type Game } from "./cues";
 import { Portrait, Skyline } from "./Illustration";
 import "./night.css";
 
@@ -180,8 +180,14 @@ function Pass({ card }: { card: Card }) {
           {reading([221, 188])} {card.reading}
         </span>
       </div>
-      <Listen text={text([221]) + card.years + text([199])} />
-      <Listen text={text([221, 188]) + card.nationality} />
+      <Listen
+        text={text([221]) + card.years + text([199])}
+        clip={`lines/age-${card.age}.mp3`}
+      />
+      <Listen
+        text={text([221, 188]) + card.nationality}
+        clip={`lines/nat-${card.countryIndex}.mp3`}
+      />
       <button className="bonus" onClick={() => set(!turn)} aria-pressed={turn}>
         <small>Personal bonus · flip</small>
         {turn ? (
@@ -245,7 +251,8 @@ function Recap({
   );
 }
 function Sound({ id }: { id: number }) {
-  return <Listen text={word(id).simplified} sound={word(id).sound} />;
+  const w = word(id);
+  return <Listen text={w.simplified} sound={w.sound} clip={w.clip} />;
 }
 function Gloss({ id }: { id: number }) {
   const w = word(id);
@@ -399,9 +406,7 @@ function Booth({
         ? `${word(missing.at(-1)!).simplified} · ${word(missing.at(-1)!).english}`
         : "Different pass. Try another guest."
       : "";
-  const guideQuestion = [
-    123, 58, 92, 31, 154, 143, 156, 87, 3, 114, 48, 153,
-  ].includes(id);
+  const guideQuestion = guideIds.includes(id);
   return (
     <div className={"booth " + (isIntro ? "music" : "search")}>
       {isIntro ? (
@@ -509,7 +514,10 @@ function Booth({
           </>
         )}
         {!isIntro && guideQuestion && (
-          <Listen text={text([146, 88, 29, 221, 30, id, 108, 115]) + "？"} />
+          <Listen
+            text={text([146, 88, 29, 221, 30, id, 108, 115]) + "？"}
+            clip={`lines/guide-${id}.mp3`}
+          />
         )}
         {isIntro &&
           found &&
@@ -517,7 +525,11 @@ function Booth({
           id !== 199 &&
           !!(cue.before?.length || cue.after?.length) && (
             <Listen
-              text={text([...(cue.before ?? []), id, ...(cue.after ?? [])])}
+              text={
+                text([...(cue.before ?? []), id, ...(cue.after ?? [])]) +
+                ([128, 66].includes(id) ? "？" : "")
+              }
+              clip={`lines/intro-${id}.mp3`}
             />
           )}
         <div className="response" aria-live="polite">

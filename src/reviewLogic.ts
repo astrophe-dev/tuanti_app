@@ -23,6 +23,7 @@ export type Word = {
   english: string;
   game: string;
   sound: string | null;
+  clip: string | null;
 };
 export function reviews(events: Entry[]) {
   return events.filter(
