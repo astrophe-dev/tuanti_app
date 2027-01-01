@@ -57,7 +57,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
     guide: "world",
     shop: "world",
     studio: "home",
-    exam: "home",
+    exam: "world",
     review: "home",
     progress: "home",
   };
@@ -74,7 +74,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
           onClick={() =>
             page === "home"
               ? setInfo(
-                  "Play a game, review the words you have met, or start a timed practice paper. Visit Studio to dress Tuántuan.",
+                  "Play a game, review the words you have met, or open your progress map. Visit Studio to dress Tuántuan. The HSK 1 practice exam waits at the end of the bamboo trail.",
                 )
               : go(parent[page])
           }
@@ -110,7 +110,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
           <div className="lobby">
             <section>
               <h1>
-                HSK <em>Grove</em>
+                Tuan<em>ti</em>
               </h1>
               <p>Grow your Mandarin, one game at a time.</p>
               <nav>
@@ -125,10 +125,6 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
                 <button onClick={() => go("progress")}>
                   <Icon name="grid" />
                   Progress map
-                </button>
-                <button onClick={() => go("exam")}>
-                  <Icon name="check" />
-                  Practice exam
                 </button>
               </nav>
             </section>
@@ -191,6 +187,14 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
                 </button>
               ))}
             </div>
+            <div className="examEntry">
+              <small>HSK 1 EXAM</small>
+              <button onClick={() => go("exam")}>
+                <Icon name="check" />
+                Practice exam
+                <span>40 questions · 35 min</span>
+              </button>
+            </div>
           </section>
         ) : page === "shop" ? (
           <Suspense fallback={<p>Opening the kitchen…</p>}>
@@ -229,7 +233,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
             className="bare"
             onClick={() =>
               setInfo(
-                "Tuántuan by the HSK Grove team. Mandarin syllables: 數位發展部, CNS11643 / dataset 5961, Open Government Data License 1.0, via carr-engineering. Community vocabulary, pending native review.",
+                "Tuántuan by the Tuanti team. Mandarin syllables: 數位發展部, CNS11643 / dataset 5961, Open Government Data License 1.0, via carr-engineering. Community vocabulary, pending native review.",
               )
             }
           >

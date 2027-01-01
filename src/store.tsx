@@ -132,7 +132,7 @@ export function Journal({
       {syncError && (
         <aside role="status">Sync paused. Retrying automatically.</aside>
       )}
-      {events ? children({ events, record }) : <main>Opening your grove…</main>}
+      {events ? children({ events, record }) : <main>Opening Tuanti…</main>}
     </>
   );
 }

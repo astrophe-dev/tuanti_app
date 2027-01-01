@@ -23,7 +23,7 @@ function Gate({ children }: { children: ReactNode }) {
       <main>
         <section className="panel narrow gate">
           <Panda />
-          <h2>HSK Grove</h2>
+          <h2>Tuanti</h2>
           {children}
         </section>
       </main>
@@ -127,7 +127,7 @@ function Login() {
         <UserButton />
       </Gate>
     );
-  if (profile?.owner !== userId) return <Gate>Opening your grove…</Gate>;
+  if (profile?.owner !== userId) return <Gate>Opening Tuanti…</Gate>;
   return (
     <Suspense fallback={<Gate>Loading your games…</Gate>}>
       <Arcade

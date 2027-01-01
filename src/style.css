@@ -164,18 +164,6 @@ button:enabled:active {
   position: relative;
   z-index: 2;
 }
-.lobby:before {
-  content: "";
-  position: absolute;
-  inset: -80px 34% -60px -13%;
-  background: radial-gradient(
-    ellipse,
-    #fff8da 25%,
-    #fff8dad9 48%,
-    transparent 71%
-  );
-  pointer-events: none;
-}
 h1,
 h2,
 h3 {
@@ -389,6 +377,27 @@ small {
 .trail button:nth-child(8) {
   grid-row: 4;
 }
+.examEntry {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 2px dashed #9ebd94;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.examEntry button {
+  width: min(100%, 420px);
+  justify-content: center;
+  font-size: 18px;
+}
+.examEntry button span {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.examEntry button .icon {
+  color: var(--jade);
+}
 @media (max-width: 710px) {
   main {
     padding: 8px 12px 24px;
@@ -400,16 +409,6 @@ small {
     display: flex;
     flex-direction: column-reverse;
     gap: 15px;
-  }
-  .lobby:before {
-    inset: 26% -5vw -4%;
-    background: linear-gradient(
-      transparent,
-      #fff5ccce 36%,
-      #fff5cc88 70%,
-      transparent
-    );
-    z-index: -1;
   }
   .lobby p {
     margin: 12px 0 18px;
@@ -467,6 +466,17 @@ small {
   .trail:before {
     border-radius: 0;
     border-width: 0 0 0 5px;
+  }
+  .examEntry {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .examEntry button {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .examEntry button span {
+    font-size: 12px;
   }
   .small,
   .bare {

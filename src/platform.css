@@ -1,13 +1,9 @@
 .afterDark .valley {
   filter: brightness(0.48) hue-rotate(36deg) saturate(0.85);
 }
-.afterDark .lobby:before {
-  opacity: 0.92;
-}
 .afterDark .lobby p {
-  background: #fffbedcc;
-  border-radius: 28px;
-  padding: 5px;
+  color: #f4f8e6;
+  text-shadow: 0 2px 8px #0b2b2a;
 }
 .gate .panda {
   max-width: 155px;
