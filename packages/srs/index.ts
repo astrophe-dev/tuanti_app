@@ -3,10 +3,16 @@
 // (fuzzing is disabled), so the server can recompute card state from the
 // append-only event log (TECH_SPEC section 6).
 import { DefaultScheduler, Rating } from "ts-fsrs";
-import type {Entry} from '../../src/events.ts';
-type Skill='recognition';
-type EventRating=Extract<Entry,{kind:'review'}>['rating'];
-type ReviewEvent={id:string;item_id:string;skill:Skill;occurred_at:string;rating:EventRating};
+import type { Entry } from "../../src/events.ts";
+type Skill = "recognition";
+type EventRating = Extract<Entry, { kind: "review" }>["rating"];
+type ReviewEvent = {
+  id: string;
+  item_id: string;
+  skill: Skill;
+  occurred_at: string;
+  rating: EventRating;
+};
 
 export type SrsCardState = "new" | "learning" | "review" | "relearning";
 
@@ -31,7 +37,9 @@ export interface SrsCard {
 }
 
 type Scheduler = Awaited<ReturnType<typeof DefaultScheduler>>;
-type ReviewFn = (input: { card: FsrsCard; grade: number; now: Date }) => { card: FsrsCard };
+type ReviewFn = (input: { card: FsrsCard; grade: number; now: Date }) => {
+  card: FsrsCard;
+};
 
 /**
  * Card shape used inside this module. ts-fsrs 6 publishes a union of FSRS-6
@@ -104,7 +112,9 @@ function toSrsCard(itemId: string, skill: Skill, card: FsrsCard): SrsCard {
  * (item, skill) pair. Duplicate event ids are ignored; events with the same
  * timestamp are ordered by id so the result never depends on input order.
  */
-export async function eventsToCards(events: readonly ReviewEvent[]): Promise<SrsCard[]> {
+export async function eventsToCards(
+  events: readonly ReviewEvent[],
+): Promise<SrsCard[]> {
   const scheduler = await getScheduler();
   // ts-fsrs 6 types review() over a union of card versions; our FsrsCard is the common runtime shape.
   const review = scheduler.review.bind(scheduler) as unknown as ReviewFn;
@@ -114,7 +124,10 @@ export async function eventsToCards(events: readonly ReviewEvent[]): Promise<Srs
   });
 
   const seen = new Set<string>();
-  const cards = new Map<string, { itemId: string; skill: Skill; card: FsrsCard }>();
+  const cards = new Map<
+    string,
+    { itemId: string; skill: Skill; card: FsrsCard }
+  >();
   for (const event of ordered) {
     if (seen.has(event.id)) continue;
     seen.add(event.id);
@@ -126,17 +139,26 @@ export async function eventsToCards(events: readonly ReviewEvent[]): Promise<Srs
       cardId: key,
     };
     const current = existing?.card ?? fresh;
-    const { card } = review({ card: current, grade: GRADES[event.rating], now });
+    const { card } = review({
+      card: current,
+      grade: GRADES[event.rating],
+      now,
+    });
     cards.set(key, { itemId: event.item_id, skill: event.skill, card });
   }
 
   return [...cards.values()]
     .map((entry) => toSrsCard(entry.itemId, entry.skill, entry.card))
-    .sort((a, b) => cardKey(a.itemId, a.skill).localeCompare(cardKey(b.itemId, b.skill)));
+    .sort((a, b) =>
+      cardKey(a.itemId, a.skill).localeCompare(cardKey(b.itemId, b.skill)),
+    );
 }
 
 /** Cards due at or before `now`, earliest due first. */
-export function dueCards(cards: readonly SrsCard[], now: Date = new Date()): SrsCard[] {
+export function dueCards(
+  cards: readonly SrsCard[],
+  now: Date = new Date(),
+): SrsCard[] {
   const time = now.getTime();
   return cards
     .filter((card) => Date.parse(card.due) <= time)

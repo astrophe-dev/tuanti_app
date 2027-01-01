@@ -10,7 +10,7 @@
     "dev": "vite build --mode development --logLevel warn && wrangler d1 migrations apply DB --local && wrangler dev --local --port 5273 --no-show-interactive-dev-session",
     "audio:report": "node scripts/coverage.ts",
     "check": "tsc --noEmit && node --test tests/*.test.mjs",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build --logLevel warn"
   },
   "dependencies": {
     "@clerk/backend": "^3.41.0",

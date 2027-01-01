@@ -1,1 +1,78 @@
-.reviewCard .readout{margin-top:18px}.more{margin-top:22px}.study{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-height:335px;padding:24px 0}.study p{line-height:1.55;max-width:38ch}.hanzi,.hint{color:#144b3e;background:transparent;border:none;box-shadow:none;font-weight:700;padding:0;line-height:1.2}.hanzi{font-size:clamp(51px,16vw,83px);overflow-wrap:anywhere;max-width:100%}.study strong,.hint{font-size:25px;color:#146652}.study small{letter-spacing:0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.answers button{padding:10px 4px;font-size:clamp(22px,6vw,32px)}.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}.grades button{padding:10px 0;background:var(--drop);box-shadow:0 4px var(--ink);text-transform:capitalize;border-radius:15px}.grades button:disabled,.answers button:disabled{opacity:.5;filter:grayscale(.9)}@media(max-width:440px){.grades button{font-size:14px}.study{min-height:300px}}
+.reviewCard .readout {
+  margin-top: 18px;
+}
+.more {
+  margin-top: 22px;
+}
+.study {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 335px;
+  padding: 24px 0;
+}
+.study p {
+  line-height: 1.55;
+  max-width: 38ch;
+}
+.hanzi,
+.hint {
+  color: #144b3e;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-weight: 700;
+  padding: 0;
+  line-height: 1.2;
+}
+.hanzi {
+  font-size: clamp(51px, 16vw, 83px);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.study strong,
+.hint {
+  font-size: 25px;
+  color: #146652;
+}
+.study small {
+  letter-spacing: 0;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+.answers button {
+  padding: 10px 4px;
+  font-size: clamp(22px, 6vw, 32px);
+}
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.grades button {
+  padding: 10px 0;
+  background: var(--drop);
+  box-shadow: 0 4px var(--ink);
+  text-transform: capitalize;
+  border-radius: 15px;
+}
+.grades button:disabled,
+.answers button:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.9);
+}
+@media (max-width: 440px) {
+  .grades button {
+    font-size: 14px;
+  }
+  .study {
+    min-height: 300px;
+  }
+}

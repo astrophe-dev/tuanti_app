@@ -25,14 +25,16 @@ function openDb(): Promise<IDBDatabase> {
       }
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("Could not open IndexedDB."));
+    request.onerror = () =>
+      reject(request.error ?? new Error("Could not open IndexedDB."));
   });
 }
 
 function requestToPromise<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("IndexedDB request failed."));
+    request.onerror = () =>
+      reject(request.error ?? new Error("IndexedDB request failed."));
   });
 }
 
@@ -46,10 +48,11 @@ export async function putRecord(
   try {
     const transaction = db.transaction(storeName, "readwrite");
     const store = transaction.objectStore(storeName);
-    const request = key === undefined ? store.put(value) : store.put(value, key);
-    await new Promise<void>((resolve,reject)=>{
-      transaction.oncomplete=()=>resolve();
-      transaction.onabort=()=>reject(transaction.error ?? request.error);
+    const request =
+      key === undefined ? store.put(value) : store.put(value, key);
+    await new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error ?? request.error);
     });
   } finally {
     db.close();
@@ -70,14 +73,18 @@ export async function getAllRecords<T>(storeName: string): Promise<T[]> {
 
 /** Read every key/value pair of a store (keys and values come back in the same order). */
 export async function getAllEntries<T>(
-  storeName: string, prefix:string,
+  storeName: string,
+  prefix: string,
 ): Promise<Array<{ key: IDBValidKey; value: T }>> {
   const db = await openDb();
   try {
     const transaction = db.transaction(storeName, "readonly");
     const store = transaction.objectStore(storeName);
-    const range=IDBKeyRange.bound(prefix,prefix+'\uffff');
-    const [keys,values]=await Promise.all([requestToPromise(store.getAllKeys(range)),requestToPromise(store.getAll(range) as IDBRequest<T[]>)]);
+    const range = IDBKeyRange.bound(prefix, prefix + "\uffff");
+    const [keys, values] = await Promise.all([
+      requestToPromise(store.getAllKeys(range)),
+      requestToPromise(store.getAll(range) as IDBRequest<T[]>),
+    ]);
     return keys.map((key, index) => ({ key, value: values[index]! }));
   } finally {
     db.close();
@@ -85,7 +92,10 @@ export async function getAllEntries<T>(
 }
 
 /** Delete one record by key. Rejects on failure; callers decide whether it matters. */
-export async function deleteRecord(storeName: string, key: IDBValidKey): Promise<void> {
+export async function deleteRecord(
+  storeName: string,
+  key: IDBValidKey,
+): Promise<void> {
   const db = await openDb();
   try {
     const transaction = db.transaction(storeName, "readwrite");
