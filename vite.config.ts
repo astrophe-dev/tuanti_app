@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import { catalogue } from "./scripts/content.ts";
 import { readFileSync } from "node:fs";
+import { filename } from "./packages/voice/files.ts";
 export default defineConfig(({ command, mode }) => {
   const key = loadEnv(mode, process.cwd(), "VITE_").VITE_CLERK_PUBLISHABLE_KEY;
   if (key && !key.startsWith(mode === "production" ? "pk_live_" : "pk_test_"))
@@ -16,11 +17,11 @@ export default defineConfig(({ command, mode }) => {
         generateBundle() {
           for (const id of clips)
             for (const n of [1, 2]) {
-              const fileName = `audio/${n}/${id}.opus`;
+              const fileName = `audio/${n}/${filename(id)}`;
               this.emitFile({
                 type: "asset",
                 fileName,
-                source: readFileSync(`public/${fileName}`),
+                source: readFileSync(`content/voice/${n}/${filename(id)}`),
               });
             }
         },
@@ -28,7 +29,7 @@ export default defineConfig(({ command, mode }) => {
     ],
     build: {
       emptyOutDir: false,
-      outDir: mode === "production" ? "dist/arcade/release" : "dist/arcade/dev",
+      outDir: mode === "production" ? "dist/tuanti/release" : "dist/tuanti/dev",
       reportCompressedSize: false,
       sourcemap: false,
     },

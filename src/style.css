@@ -1,3 +1,22 @@
+.voiceNote,
+.night .voiceNote {
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 24ch;
+  overflow-wrap: anywhere;
+}
+.night .voiceLink {
+  white-space: normal;
+  max-width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.night .nightGloss {
+  flex-wrap: wrap;
+}
+.night .pass .voiceNote {
+  color: #e9f0df;
+}
 :root {
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   color: #153e39;

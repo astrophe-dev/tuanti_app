@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Panda, Icon } from "../Art";
 import { deck } from "../Review";
-import { speak, stopAudio } from "../../packages/voice";
+import { stopAudio } from "../../packages/voice";
+import { Listen } from "../Listen";
 import { stamp, type Log } from "../events";
 import {
   countries,
@@ -176,6 +177,8 @@ function Pass({ card }: { card: Card }) {
           {reading([221, 188])} {card.reading}
         </span>
       </div>
+      <Listen text={text([221]) + card.years + text([199])} />
+      <Listen text={text([221, 188]) + card.nationality} />
       <button className="bonus" onClick={() => set(!turn)} aria-pressed={turn}>
         <small>Personal bonus · flip</small>
         {turn ? (
@@ -239,24 +242,7 @@ function Recap({
   );
 }
 function Sound({ id }: { id: number }) {
-  const [state, change] = useState("Listen");
-  const clip = word(id).sound;
-  useEffect(() => stopAudio, []);
-  if (!clip) return <span className="noClip">Reading only</span>;
-  return (
-    <button
-      className="audioWord"
-      disabled={state === "Playing…"}
-      onClick={async () => {
-        change("Playing…");
-        const answer = await speak(clip);
-        change(answer === "failed" ? "Retry" : "Listen");
-      }}
-    >
-      <Icon name="sound" />
-      {state}
-    </button>
-  );
+  return <Listen text={word(id).simplified} sound={word(id).sound} />;
 }
 function Gloss({ id }: { id: number }) {
   const w = word(id);
@@ -490,6 +476,18 @@ function Booth({
             </div>
           </>
         )}
+        {!isIntro && guideQuestion && (
+          <Listen text={text([146, 88, 29, 221, 30, id, 108, 115]) + "？"} />
+        )}
+        {isIntro &&
+          found &&
+          id !== 91 &&
+          id !== 199 &&
+          !!(cue.before?.length || cue.after?.length) && (
+            <Listen
+              text={text([...(cue.before ?? []), id, ...(cue.after ?? [])])}
+            />
+          )}
         <div className="response" aria-live="polite">
           {result && <p>{result}</p>}
           {show ? (

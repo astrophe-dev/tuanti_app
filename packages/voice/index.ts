@@ -1,12 +1,65 @@
-// Based on HSK Journey's single-channel player. No synthesized fallback.
+import { filename } from "./files.ts";
+// Only speak() is available to the tone arena. Synthesis is explicit and device-only.
 const player = typeof Audio === "undefined" ? null : new Audio();
 let serial = 0;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+export function mandarin() {
+  if (typeof speechSynthesis === "undefined") return;
+  return speechSynthesis
+    .getVoices()
+    .find(
+      (v) => v.localService && /^(zh[-_](CN|Hans|TW)|cmn)(-|_|$)/i.test(v.lang),
+    );
+}
+export function synthetic(
+  text: string,
+): Promise<"heard" | "failed" | "cancelled"> {
+  stopAudio();
+  const voice = mandarin();
+  if (!voice || !text.trim()) return Promise.resolve("failed");
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice.lang;
+    u.voice = voice;
+    u.volume = 0.48;
+    u.rate = 0.86;
+    activeUtterance = u;
+    const finish = (r: "heard" | "failed" | "cancelled") => {
+      clearTimeout(timer);
+      if (activeUtterance === u) {
+        activeUtterance = null;
+        cancel = undefined;
+      }
+      resolve(r);
+    };
+    const timer = setTimeout(() => {
+      if (activeUtterance === u) {
+        finish("failed");
+        speechSynthesis.cancel();
+      }
+    }, 16000);
+    cancel = () => {
+      clearTimeout(timer);
+      resolve("cancelled");
+    };
+    u.onend = () => finish("heard");
+    u.onerror = () => finish("failed");
+    speechSynthesis.speak(u);
+  });
+}
+export function pronounce(w: { sound: string | null; simplified: string }) {
+  return w.sound ? speak(w.sound) : synthetic(w.simplified);
+}
 let cancel: (() => void) | undefined;
 export function stopAudio() {
   serial++;
   cancel?.();
   cancel = undefined;
   player?.pause();
+  if (typeof speechSynthesis !== "undefined" && activeUtterance) {
+    speechSynthesis.cancel();
+    activeUtterance = null;
+  }
 }
 export function speak(
   sound: string,
@@ -31,7 +84,7 @@ export function speak(
     }
     const timer = setTimeout(() => done("failed"), 9000);
     cancel = () => done("cancelled");
-    audio.src = `/audio/${voice}/${sound}.opus`;
+    audio.src = `/audio/${voice}/${filename(sound)}`;
     audio.volume = 0.36;
     audio.playbackRate = slow ? 0.78 : 1;
     audio.preservesPitch = true;

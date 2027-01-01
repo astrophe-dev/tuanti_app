@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { deck } from "./Review";
 import { strength } from "./reviewLogic";
 import type { Entry } from "./events";
-import { stopAudio, speak } from "../packages/voice";
+import { stopAudio, pronounce } from "../packages/voice";
+import { useDeviceVoice } from "./Listen";
 import "./wall.css";
 const sizes = [300, 200, 500, 1000, 1600, 1800, 5600];
 export function Progress({ events }: { events: Entry[] }) {
   const [pick, set] = useState(0);
+  const local = useDeviceVoice();
   const [error, warn] = useState(false);
   useEffect(() => stopAudio, []);
   const encountered = new Set(
@@ -20,7 +22,8 @@ export function Progress({ events }: { events: Entry[] }) {
     warn(false);
     stopAudio();
     const sound = deck[i].sound;
-    if (sound) void speak(sound).then((r) => warn(r === "failed"));
+    if (sound || local)
+      void pronounce(deck[i]).then((r) => warn(r === "failed"));
   }
   return (
     <section className="panel wall">
@@ -30,7 +33,11 @@ export function Progress({ events }: { events: Entry[] }) {
       {encountered.size > 0 && (
         <p>{encountered.size} encountered in play · pale mint before recall</p>
       )}
-      <button className="selected" onClick={() => show(pick)}>
+      <button
+        className="selected"
+        disabled={!word.sound && !local}
+        onClick={() => show(pick)}
+      >
         <strong lang="zh-Hans">{word.simplified}</strong>
         <span>
           {word.pinyin} · {word.english}
@@ -40,7 +47,9 @@ export function Progress({ events }: { events: Entry[] }) {
               ? "Retry audio"
               : word.sound
                 ? "Tap to listen"
-                : "Reading only"}
+                : local
+                  ? "Synthetic voice · device only"
+                  : "Reading only · no local Mandarin voice"}
           </small>
         </span>
       </button>

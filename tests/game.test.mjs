@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { filename, validateAudio } from "../packages/voice/files.ts";
+test("undeclared audio gaps stop a build", () =>
+  assert.throws(() => validateAudio([{ id: 1, sound: null }]), /Undeclared/));
 import { round, stages, goal, history, marked } from "../src/rounds.ts";
 test("pinyin mark placement", () =>
   assert.deepEqual(
@@ -11,7 +14,7 @@ test("each stage has five waves of two-voice playable sounds", () => {
   stages.forEach(({ groups }, stage) => {
     for (const id of groups.join(" ").split(" "))
       for (const voice of [1, 2])
-        assert.ok(existsSync(`public/audio/${voice}/${id}.opus`), id);
+        assert.ok(existsSync(`content/voice/${voice}/${filename(id)}`), id);
     const events = [];
     for (let i = 0; i < goal; i++) {
       const r = round(stage, history(events, stage));

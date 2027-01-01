@@ -8,7 +8,8 @@ import {
   type Word,
 } from "./reviewLogic";
 import { stamp, type Log } from "./events";
-import { speak, stopAudio } from "../packages/voice";
+import { pronounce, stopAudio } from "../packages/voice";
+import { useDeviceVoice } from "./Listen";
 import "./review.css";
 declare const __DECK__: Word[];
 export const deck = __DECK__;
@@ -80,15 +81,16 @@ function Card({ events, record, word }: Log & { word: Word }) {
   );
   const [wrong, miss] = useState(false);
   const locked = useRef(false);
+  const local = useDeviceVoice();
   const level = strength(events, word.id);
   const find = level >= 2;
   const listening = find && level % 2 === 0 && !!word.sound;
   const turn = reviews(events).filter((e) => e.word === word.id).length + 1;
   useEffect(() => stopAudio, []);
   async function listen() {
-    if (!word.sound) return;
+    if (!word.sound && !local) return;
     setSound("playing");
-    const result = await speak(word.sound);
+    const result = await pronounce(word);
     if (result !== "cancelled") setSound(result);
   }
   function flip() {
@@ -107,6 +109,7 @@ function Card({ events, record, word }: Log & { word: Word }) {
           <>
             <button
               className="hanzi"
+              disabled={shown && !word.sound && !local}
               lang="zh-Hans"
               onClick={shown ? () => void listen() : flip}
             >
@@ -127,7 +130,11 @@ function Card({ events, record, word }: Log & { word: Word }) {
             ) : (
               <>
                 {!level && (
-                  <button className="hint" onClick={() => void listen()}>
+                  <button
+                    className="hint"
+                    disabled={!word.sound && !local}
+                    onClick={() => void listen()}
+                  >
                     {word.pinyin}
                   </button>
                 )}
@@ -155,7 +162,8 @@ function Card({ events, record, word }: Log & { word: Word }) {
             </div>
           </>
         )}
-        {word.sound ? (
+        {!word.sound && local && <small>Synthetic voice · device only</small>}
+        {word.sound || local ? (
           <button
             className="small"
             onClick={() => void listen()}
@@ -171,7 +179,7 @@ function Card({ events, record, word }: Log & { word: Word }) {
                   : "Listen"}
           </button>
         ) : (
-          <small>Reading only · no recording</small>
+          <small>Reading only · no local Mandarin voice</small>
         )}
         {sound === "failed" && listening && !shown && (
           <button className="bare" onClick={flip}>

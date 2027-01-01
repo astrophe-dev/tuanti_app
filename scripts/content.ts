@@ -3,6 +3,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { z } from "zod";
 import { stages, marked } from "../src/rounds.ts";
 import { distinctRecordings } from "./recordings.ts";
+import { filename, validateAudio } from "../packages/voice/files.ts";
 const pools = {
   introduction: 26,
   guide: 27,
@@ -21,7 +22,7 @@ const row = z.strictObject({
   game: z.string(),
 });
 function pair(id: string) {
-  return [1, 2].every((n) => existsSync(`public/audio/${n}/${id}.opus`));
+  return [1, 2].every((n) => existsSync(`content/voice/${n}/${filename(id)}`));
 }
 export function catalogue() {
   const words = z
@@ -48,8 +49,8 @@ export function catalogue() {
   for (const id of sounds)
     if (!pair(id)) throw Error(`Missing game audio: ${id}`);
   const lookup = new Map<string, string>();
-  for (const file of readdirSync("public/audio/1")) {
-    const id = file.replace(/\.opus$/, "");
+  for (const file of readdirSync("content/voice/1")) {
+    const id = file.replace(/\.(mp3|wav)$/, "");
     if (!/^[a-z]+[1-5]$/.test(id) || !pair(id)) continue;
     lookup.set(marked(id), id);
   }
@@ -65,6 +66,7 @@ export function catalogue() {
     ...sounds,
     ...deck.flatMap((w) => (w.sound ? [w.sound] : [])),
   ]);
+  validateAudio(deck);
   distinctRecordings(clips);
   return { deck, clips, sounds };
 }

@@ -1,41 +1,35 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-// Ogg serial numbers, comments and CRCs can differ even when all speech is identical.
-// Compare the Opus payload, never the container name or its file checksum.
+import { filename } from "../packages/voice/files.ts";
 export function speechFingerprint(path: string) {
-  const bytes = readFileSync(path);
-  const hash = createHash("sha256");
-  let offset = 0,
-    packets = 0;
-  while (offset < bytes.length) {
-    if (
-      bytes.toString("ascii", offset, offset + 4) !== "OggS" ||
-      offset + 27 > bytes.length
-    )
-      throw Error("Invalid Ogg: " + path);
-    const segments = bytes[offset + 26];
-    let start = offset + 27 + segments;
-    for (let i = 0; i < segments; i++) {
-      const size = bytes[offset + 27 + i];
-      if (size === undefined || start + size > bytes.length)
-        throw Error("Truncated audio: " + path);
-      if (packets >= 2) hash.update(bytes.subarray(start, start + size));
-      start += size;
-      if (size < 255) packets++;
-    }
-    offset = start;
-  }
-  if (packets <= 2) throw Error("Empty recording: " + path);
-  return hash.digest("hex");
+  const data = readFileSync(path);
+  const wav = path.endsWith(".wav");
+  const header = data.toString("ascii", 0, 4);
+  if (
+    data.length < 500 ||
+    (wav
+      ? header !== "RIFF" || data.toString("ascii", 8, 12) !== "WAVE"
+      : !header.startsWith("ID3") && data[0] !== 255)
+  )
+    throw Error(`Invalid voice asset ${path}`);
+  let offset = 0;
+  if (wav) offset = data.indexOf("data") + 8;
+  else if (header.startsWith("ID3"))
+    offset = 10 + data.subarray(6, 10).reduce((v, n) => 128 * v + n, 0);
+  if (offset < 0 || offset > data.length - 200)
+    throw Error("Invalid media header");
+  return createHash("sha256").update(data.subarray(offset)).digest("hex");
 }
 export function distinctRecordings(ids: Iterable<string>) {
-  const seen = new Map<string, string>();
+  const seen = new Set<string>();
   for (const voice of [1, 2])
     for (const id of ids) {
-      const label = `${voice}/${id}`;
-      const hash = speechFingerprint(`public/audio/${label}.opus`);
-      const previous = seen.get(hash);
-      if (previous) throw Error(`Repeated speech: ${previous} and ${label}`);
-      seen.set(hash, label);
+      if (/^[ln]u[1-4]$/.test(id))
+        throw Error("Repeated speech in 5961: " + id);
+      const fingerprint = speechFingerprint(
+        `content/voice/${voice}/${filename(id)}`,
+      );
+      if (seen.has(fingerprint)) throw Error("Repeated speech: " + id);
+      seen.add(fingerprint);
     }
 }
