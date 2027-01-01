@@ -60,14 +60,16 @@ export const stages = [
       "J starts near the front; zh farther back.",
       "Q and ch both release air. Hear where the hiss starts.",
       "X sounds lighter than sh.",
-      "For ü, round your lips while keeping your tongue forward.",
+      "Wǔ has u. Yǔ, lǚ and nǚ have the front, rounded ü sound. After j, q, x or y, omit the dots.",
       "Z, c and s start farther forward than zh, ch and sh.",
     ],
     groups: [
       "jia1 zha1",
       "qia1 cha1",
       "xia1 sha1",
-      "lu3 lv3 nu3 nv3",
+      // Dataset 5961 duplicates lv3 as lu3 and nv3 as nu3 for both speakers.
+      // Keep the actual ü recordings. Contrast with genuine u and dotted/undotted ü.
+      "wu3 yu3 lv3 nv3",
       "zi1 zhi1 ci1 chi1",
       "si1 shi1",
     ],
@@ -81,7 +83,10 @@ export const tips = [
   "Short and light. Its pitch depends on context.",
 ];
 export function marked(id: string) {
-  const text = id.slice(0, -1).replace("v", "ü");
+  const text = id
+    .slice(0, -1)
+    .replace(/^([jqxy])v/, "$1u")
+    .replace(/^([ln])v/, "$1ü");
   const vowel = text.includes("a")
     ? "a"
     : text.includes("e")

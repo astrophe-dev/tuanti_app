@@ -2,6 +2,7 @@ import { parse } from "csv-parse/sync";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { z } from "zod";
 import { stages, marked } from "../src/rounds.ts";
+import { distinctRecordings } from "./recordings.ts";
 const pools = {
   introduction: 26,
   guide: 27,
@@ -64,5 +65,6 @@ export function catalogue() {
     ...sounds,
     ...deck.flatMap((w) => (w.sound ? [w.sound] : [])),
   ]);
+  distinctRecordings(clips);
   return { deck, clips, sounds };
 }
