@@ -9,6 +9,9 @@ export function Progress({ events }: { events: Entry[] }) {
   const [pick, set] = useState(0);
   const [error, warn] = useState(false);
   useEffect(() => stopAudio, []);
+  const encountered = new Set(
+    events.flatMap((e) => (e.kind === "scene" ? [e.word] : [])),
+  );
   const values = deck.map((w) => strength(events, w.id));
   const known = values.filter((x) => x >= 2).length;
   const word = deck[pick];
@@ -24,6 +27,9 @@ export function Progress({ events }: { events: Entry[] }) {
       <small>PROGRESS MAP</small>
       <h2>Your word grove</h2>
       <p>Two remembered reviews turn a word green. Tap a square to explore.</p>
+      {encountered.size > 0 && (
+        <p>{encountered.size} encountered in play · pale mint before recall</p>
+      )}
       <button className="selected" onClick={() => show(pick)}>
         <strong lang="zh-Hans">{word.simplified}</strong>
         <span>
@@ -96,9 +102,12 @@ export function Progress({ events }: { events: Entry[] }) {
                   aria-pressed={pick === n}
                   onClick={() => show(n)}
                   style={{
-                    background: ["#dbe2c9", "#a0d988", "#48af66", "#107359"][
-                      Math.min(3, v)
-                    ],
+                    background: [
+                      encountered.has(n + 1) ? "#9bdec3" : "#dbe2c9",
+                      "#a0d988",
+                      "#48af66",
+                      "#107359",
+                    ][Math.min(3, v)],
                   }}
                 />
               ))}

@@ -38,7 +38,12 @@ export async function batch(events: Entry[], words: Word[], now = new Date()) {
   );
   const seen = new Set(cards.map((c) => Number(c.itemId)));
   const due = dueCards(cards, now).map((c) => Number(c.itemId));
-  const fresh = words.filter((w) => !seen.has(w.id));
+  const queue = new Map<number, number>();
+  for (const e of events)
+    if (e.kind === "scene") queue.set(e.word, e.clean ? 1 : 0);
+  const fresh = words
+    .filter((w) => !seen.has(w.id))
+    .sort((a, b) => (queue.get(a.id) ?? 2) - (queue.get(b.id) ?? 2));
   return {
     queue: [...due, ...fresh.map((w) => w.id)].slice(0, 5),
     due: due.length,
