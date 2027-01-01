@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite build --mode development --logLevel warn && wrangler d1 migrations apply DB --local && wrangler dev --local --port 5273 --no-show-interactive-dev-session",
-    "audio:report": "node scripts/coverage.ts",
+    "audio:report": "node scripts/coverage.ts && node scripts/audio-audit.ts",
     "check": "tsc --noEmit && node --test tests/*.test.mjs",
     "build": "tsc --noEmit && vite build --logLevel warn"
   },

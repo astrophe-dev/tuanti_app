@@ -1,0 +1,330 @@
+main.shop {
+  display: block;
+  width: min(100%, 980px);
+  margin: auto;
+}
+.diner {
+  background: #162d31;
+  color: #faf4e5;
+  box-shadow: 0 16px 46px #10262d60;
+  border-radius: 24px;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.diner h2 {
+  font:
+    clamp(35px, 4vw, 56px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.diner small {
+  color: #ffd79a;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.diner button {
+  font:
+    600 15px "Segoe UI",
+    sans-serif;
+  padding: 9px 15px;
+  box-shadow: none;
+  border: 1px solid #6b8b84;
+  background: #203d41;
+  color: #fff9e9;
+  border-radius: 12px;
+  min-width: 0;
+}
+.diner button:focus-visible {
+  outline: 3px solid #ffdf91;
+  outline-offset: 1px;
+}
+.diner button[aria-pressed="true"],
+.diner .confirm,
+.diner button.ready {
+  background: #ffcb7c;
+  color: #152c32;
+}
+.diner button:disabled {
+  opacity: 0.76;
+}
+.diner
+  :is(
+    .shiftbar,
+    .tray,
+    .lesson,
+    .studyNote,
+    .lexicon,
+    .till > div,
+    .newMenu > div
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+}
+.diner .shiftbar {
+  justify-content: space-between;
+  border-bottom: 1px solid #44615e;
+}
+.diner .shiftbar:nth-child(2) {
+  padding-block: 7px;
+}
+.diner .awning,
+.diner .guests {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px 18px;
+}
+.diner .awning {
+  min-height: 178px;
+  flex-direction: column;
+  text-shadow: 0 2px 10px #111;
+}
+.diner .skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.diner .awning:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #11293988;
+}
+.diner .lesson {
+  background: #fbf1da;
+  color: #213d3a;
+  line-height: 1.55;
+}
+.lesson .panda {
+  width: 80px;
+}
+.lesson > p {
+  flex: 1;
+  min-width: 150px;
+}
+.diner .newMenu > div {
+  border-bottom: 1px solid #496061;
+}
+.diner .newMenu b {
+  font-size: 23px;
+}
+.diner .newMenu span:nth-child(2) {
+  flex: 1;
+  min-width: 125px;
+}
+.diner .voiceNote {
+  color: #c4dcd2;
+}
+.diner .order {
+  width: min(46%, 315px);
+  min-height: 160px;
+  border: 1px solid #dcad78;
+  color: #203337;
+  display: flex;
+  align-items: end;
+  padding: 0 10px;
+  background: linear-gradient(#fbe7c8db, #f5dfbd);
+  animation: enter 0.28s ease-out;
+}
+.diner .order .portrait {
+  width: 46%;
+  display: block;
+  flex: none;
+}
+.order span {
+  display: grid;
+  gap: 3px;
+  align-self: center;
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  padding-block: 10px;
+}
+.order b {
+  font-size: 20px;
+  line-height: 1.32;
+}
+.diner .order small,
+.diner .pantry small {
+  color: #574538;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.diner progress {
+  height: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.diner .callout {
+  text-align: center;
+  padding: 10px 12px;
+  background: #99513b;
+  line-height: 1.4;
+}
+.diner .tray {
+  min-height: 74px;
+  background: repeating-linear-gradient(
+    3deg,
+    #382d29,
+    #382d29 4px,
+    #412f26 6px
+  );
+  border-block: 3px solid #b2815b;
+}
+.tray span {
+  color: #dfc7a1;
+}
+.tray button {
+  border-color: #c78e67;
+}
+.diner .pantry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 12px;
+  padding: 20px;
+}
+.diner .pantry button {
+  border-color: #af916c;
+  background: #f9efd9;
+  color: #273e3c;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px;
+  position: relative;
+}
+.diner .pantry button.ready {
+  background: #abe0b5;
+}
+.pantry .dish {
+  width: 74px;
+  max-width: 100%;
+}
+.pantry b {
+  font-size: 20px;
+}
+.pantry progress {
+  position: absolute;
+  bottom: 1px;
+  width: 80%;
+}
+.diner .lexicon {
+  gap: 6px;
+  border-top: 1px solid #54716b;
+}
+.diner .lexicon button {
+  font-size: 17px;
+  padding: 6px 12px;
+}
+.diner .studyNote {
+  background: #29464b;
+  justify-content: center;
+}
+.diner .till,
+.closing {
+  padding: 22px;
+  text-align: center;
+}
+.diner .till p,
+.closing p {
+  margin-block: 16px;
+}
+.till > div {
+  justify-content: center;
+}
+.closing button {
+  margin: 6px;
+}
+#root:has(.diner) .valley {
+  filter: brightness(0.5) saturate(0.7);
+}
+@media (max-width: 620px) {
+  .diner .shiftbar,
+  .diner .lesson,
+  .diner .newMenu > div,
+  .diner .tray,
+  .diner .lexicon,
+  .diner .till,
+  .diner .guests {
+    padding: 11px;
+    gap: 7px;
+  }
+  .diner .shiftbar {
+    font-size: 14px;
+  }
+  .diner .shiftbar small {
+    font-size: 11px;
+  }
+  .diner .order {
+    width: 48%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    justify-items: center;
+    align-content: end;
+    min-height: 194px;
+  }
+  .diner .order .portrait {
+    width: 65px;
+  }
+  .order span {
+    width: 100%;
+    text-align: center;
+    padding-top: 4px;
+  }
+  .order b {
+    font-size: 16px;
+  }
+  .diner .pantry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding: 11px;
+  }
+  .pantry .dish {
+    width: 55px;
+  }
+  .diner .pantry button {
+    padding: 6px;
+  }
+  .diner .pantry b {
+    font-size: 17px;
+  }
+  .diner .lesson .panda {
+    width: 54px;
+  }
+  .diner button {
+    padding: 8px 10px;
+  }
+  .diner .lesson p {
+    font-size: 14px;
+  }
+  .diner .voiceNote {
+    max-width: 100%;
+  }
+  .diner .newMenu > div {
+    align-items: baseline;
+  }
+  .diner .till > div {
+    gap: 6px;
+    padding: 5px;
+  }
+  .diner :is(.newMenu, .tray, .till) {
+    font-size: 14px;
+  }
+  .diner .tray button {
+    padding: 7px;
+  }
+  .diner .shiftbar label {
+    min-height: 32px;
+  }
+}

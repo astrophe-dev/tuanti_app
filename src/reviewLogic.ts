@@ -1,5 +1,21 @@
 import { eventsToCards, dueCards } from "../packages/srs/index.ts";
 import type { Entry } from "./events.ts";
+import { tickets, shifts } from "./service.ts";
+export function encounters(events: Entry[]) {
+  const priority = new Map<number, number>();
+  for (const e of events) {
+    if (e.kind === "scene") priority.set(e.word, e.clean ? 1 : 0);
+    if (e.kind === "service") {
+      const ticket = tickets[(e.turn - 1) % tickets.length];
+      for (const id of [
+        ...ticket.items.map(Math.abs),
+        ...shifts[ticket.shift].vocab,
+      ])
+        priority.set(id, Math.min(priority.get(id) ?? 1, e.clean ? 1 : 0));
+    }
+  }
+  return priority;
+}
 export type Word = {
   id: number;
   simplified: string;
@@ -38,9 +54,7 @@ export async function batch(events: Entry[], words: Word[], now = new Date()) {
   );
   const seen = new Set(cards.map((c) => Number(c.itemId)));
   const due = dueCards(cards, now).map((c) => Number(c.itemId));
-  const queue = new Map<number, number>();
-  for (const e of events)
-    if (e.kind === "scene") queue.set(e.word, e.clean ? 1 : 0);
+  const queue = encounters(events);
   const fresh = words
     .filter((w) => !seen.has(w.id))
     .sort((a, b) => (queue.get(a.id) ?? 2) - (queue.get(b.id) ?? 2));

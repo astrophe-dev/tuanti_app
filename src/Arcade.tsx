@@ -27,8 +27,10 @@ type Page =
   | "intro"
   | "studio"
   | "exam"
+  | "shop"
   | "guide";
-const routes = ["rain", "intro", "guide"] as const;
+const routes = ["rain", "intro", "guide", "shop"] as const;
+const Shop = lazy(() => import("./Shop"));
 const Night = lazy(() => import("./night/Night"));
 import { Rain } from "./Rain";
 import { Review } from "./Review";
@@ -53,6 +55,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
     rain: "world",
     intro: "world",
     guide: "world",
+    shop: "world",
     studio: "home",
     exam: "home",
     review: "home",
@@ -66,7 +69,16 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
     <>
       <Valley />
       <header>
-        <button className="bare" onClick={() => go(parent[page])}>
+        <button
+          className="bare"
+          onClick={() =>
+            page === "home"
+              ? setInfo(
+                  "Play a game, review the words you have met, or start a timed practice paper. Visit Studio to dress Tuántuan.",
+                )
+              : go(parent[page])
+          }
+        >
           {page === "home" ? (
             <>
               <Icon name="leaf" /> Mandarin Arcade
@@ -171,7 +183,7 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
                         ? "rain"
                         : i === 1
                           ? "user"
-                          : i === 2
+                          : i === 2 || i === 3
                             ? "next"
                             : "lock"
                     }
@@ -180,6 +192,14 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
               ))}
             </div>
           </section>
+        ) : page === "shop" ? (
+          <Suspense fallback={<p>Opening the kitchen…</p>}>
+            <Shop
+              {...log}
+              review={() => go("review")}
+              exit={() => go("world")}
+            />
+          </Suspense>
         ) : page === "rain" ? (
           <Rain {...log} />
         ) : page === "intro" || page === "guide" ? (

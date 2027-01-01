@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { ClerkProvider, SignInButton, UserButton, useAuth } from "@clerk/react";
 import {
+  Component,
   lazy,
   Suspense,
   useState,
@@ -28,6 +29,28 @@ function Gate({ children }: { children: ReactNode }) {
       </main>
     </>
   );
+}
+class SessionBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <Gate>
+        <p>
+          Could not load your private session. Check your connection and allow
+          sign-in cookies.
+        </p>
+        <button onClick={() => location.reload()}>Reload</button>
+      </Gate>
+    ) : (
+      this.props.children
+    );
+  }
 }
 function Login() {
   const { userId, isLoaded, getToken } = useAuth();
@@ -136,9 +159,11 @@ function Root() {
   return (
     <>
       {key ? (
-        <ClerkProvider publishableKey={key}>
-          <Login />
-        </ClerkProvider>
+        <SessionBoundary>
+          <ClerkProvider publishableKey={key}>
+            <Login />
+          </ClerkProvider>
+        </SessionBoundary>
       ) : (
         <Gate>
           <p>

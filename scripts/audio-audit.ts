@@ -1,4 +1,5 @@
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
+mkdirSync(".qa", { recursive: true });
 import { catalogue } from "./content.ts";
 import { intro } from "../src/night/cues.ts";
 import { countries, years } from "../src/profile.ts";

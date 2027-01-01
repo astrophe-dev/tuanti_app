@@ -24,15 +24,16 @@ export function Mini({ outfit }: { outfit: Outfit }) {
           encodeURIComponent(
             panda
               .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
-              .replaceAll(
-                "#ff6b4a",
-                {
-                  classic: "#ff6b4a",
-                  jade: "#158b6f",
-                  indigo: "#6551be",
-                  amber: "#bf8111",
-                  midnight: "#234261",
-                }[outfit],
+              .replace(
+                /(<g class="scarf">[\s\S]*?)#ff6b4a/,
+                "$1" +
+                  {
+                    classic: "#ff6b4a",
+                    jade: "#158b6f",
+                    indigo: "#6551be",
+                    amber: "#bf8111",
+                    midnight: "#234261",
+                  }[outfit],
               ),
           )
         }

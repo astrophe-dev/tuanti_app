@@ -11,6 +11,11 @@ export default function Zoom({ children }: { children: ReactNode }) {
     const el = box.current!;
     let frame = 0;
     const wheel = (e: WheelEvent) => {
+      if (e.shiftKey) {
+        el.scrollTop += e.deltaY;
+        e.preventDefault();
+        return;
+      }
       e.preventDefault();
       if (frame) return;
       frame = requestAnimationFrame(() => {

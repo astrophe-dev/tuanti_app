@@ -1,6 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { Action, prices, type ActionData } from "../src/player.ts";
 import { stages } from "../src/rounds.ts";
+import { ticketKey } from "../src/service.ts";
 import { cases, intro } from "../src/night/cues.ts";
 export type MetricsEnv = {
   POSTHOG_HOST?: string;
@@ -20,6 +21,7 @@ function ingestion(env: MetricsEnv) {
   }
 }
 export function expected(game: number, step: number, prompt: string) {
+  if (game === 4 && prompt === String(step)) return ticketKey(step);
   if (game === 1) {
     const group = stages[step]?.groups;
     if (!group?.some((row) => row.split(" ").includes(prompt))) return;
@@ -112,7 +114,7 @@ export async function player(
       await stmt(
         "INSERT OR REPLACE INTO challenges(owner,game,ticket,answer,issued) VALUES(?,?,?,?,?)",
         owner,
-        a.game,
+        a.game === 4 ? 100 + a.step : a.game,
         ticket,
         answer,
         now,
@@ -124,7 +126,7 @@ export async function player(
       const [award] = await db.batch([
         stmt(
           `INSERT OR IGNORE INTO earnings(owner,ticket,game,earned)
- SELECT owner,ticket,game,? FROM challenges WHERE owner=? AND ticket=? AND answer=? AND issued BETWEEN ? AND ?
+ SELECT owner,ticket,CASE WHEN game>=100 THEN 4 ELSE game END,? FROM challenges WHERE owner=? AND ticket=? AND answer=? AND issued BETWEEN ? AND ?
  AND NOT EXISTS(SELECT 1 FROM earnings WHERE owner=? AND earned>?)
  AND (SELECT count(*) FROM earnings WHERE owner=? AND earned>=?)<240`,
           now,

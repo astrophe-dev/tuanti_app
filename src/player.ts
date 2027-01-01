@@ -79,7 +79,7 @@ export const Action = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("consent"), allow: z.boolean() }),
   z.strictObject({
     action: z.literal("start"),
-    game: z.int().min(1).max(3),
+    game: z.int().min(1).max(4),
     step: z.int().min(0).max(60),
     prompt: z.string().regex(/^[a-z0-9]{1,10}$/),
   }),

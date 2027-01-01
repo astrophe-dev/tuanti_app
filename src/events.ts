@@ -3,6 +3,13 @@ const base = { id: z.uuid(), at: z.iso.datetime() };
 export const EventSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     ...base,
+    kind: z.literal("service"),
+    turn: z.int().positive(),
+    clean: z.boolean(),
+    bonus: z.int().min(0).max(5),
+  }),
+  z.strictObject({
+    ...base,
     kind: z.literal("scene"),
     game: z.union([z.literal(2), z.literal(3)]),
     turn: z.int().positive(),
@@ -33,11 +40,13 @@ export function merge(...groups: Entry[][]) {
   const unique = new Map<string, Entry>();
   for (const e of groups.flat()) {
     const key =
-      e.kind === "scene"
-        ? `scene:${e.game}:${e.turn}`
-        : e.kind === "review"
-          ? `review:${e.word}:${e.turn}`
-          : e.id;
+      e.kind === "service"
+        ? `service:${e.turn}`
+        : e.kind === "scene"
+          ? `scene:${e.game}:${e.turn}`
+          : e.kind === "review"
+            ? `review:${e.word}:${e.turn}`
+            : e.id;
     const old = unique.get(key);
     if (!old || e.at < old.at || (old.at === e.at && e.id < old.id))
       unique.set(key, e);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { deck } from "./Review";
-import { strength } from "./reviewLogic";
+import { strength, encounters } from "./reviewLogic";
 import type { Entry } from "./events";
 import { stopAudio, pronounce } from "../packages/voice";
 import { useDeviceVoice } from "./Listen";
@@ -12,9 +12,7 @@ export function Progress({ events }: { events: Entry[] }) {
   const local = useDeviceVoice();
   const [error, warn] = useState(false);
   useEffect(() => stopAudio, []);
-  const encountered = new Set(
-    events.flatMap((e) => (e.kind === "scene" ? [e.word] : [])),
-  );
+  const encountered = encounters(events);
   const values = deck.map((w) => strength(events, w.id));
   const known = values.filter((x) => x >= 2).length;
   const word = deck[pick];
@@ -30,7 +28,10 @@ export function Progress({ events }: { events: Entry[] }) {
     <section className="panel wall">
       <small>PROGRESS MAP</small>
       <h2>Your word grove</h2>
-      <p>Two remembered reviews turn a word green. Tap a square to explore.</p>
+      <p>
+        Two remembered reviews turn a word green. Pinch, scroll or tap + to
+        reveal characters. Shift + wheel scrolls the grid.
+      </p>
       {encountered.size > 0 && (
         <p>{encountered.size} encountered in play · pale mint before recall</p>
       )}
