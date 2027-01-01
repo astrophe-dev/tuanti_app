@@ -28,7 +28,7 @@ export default defineConfig(({ command, mode }) => {
     ],
     build: {
       emptyOutDir: false,
-      outDir: mode === "production" ? "dist/release" : "dist/dev",
+      outDir: mode === "production" ? "dist/arcade/release" : "dist/arcade/dev",
       reportCompressedSize: false,
       sourcemap: false,
     },

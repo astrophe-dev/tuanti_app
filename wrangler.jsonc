@@ -4,7 +4,7 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./dist/dev", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./dist/arcade/dev", "run_worker_first": ["/api/*"] },
   "vars": { "APP_ENV": "development" },
   "d1_databases": [
     {
@@ -18,7 +18,7 @@
     "production": {
       "name": "hsk-grove",
       "assets": {
-        "directory": "./dist/release",
+        "directory": "./dist/arcade/release",
         "run_worker_first": ["/api/*"],
       },
       "workers_dev": false,
