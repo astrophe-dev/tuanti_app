@@ -1,4 +1,5 @@
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
+import posthog from "./posthog";
 import { deck } from "./Review";
 import { Session } from "./session";
 import { speak, stopAudio } from "../packages/voice";
@@ -18,6 +19,19 @@ export default function Exam() {
   const q = sheet[index];
   const end = phase === 2 ? 39 : 19;
   const left = Math.max(0, (cuts[phase] ?? 0) - elapsed);
+  const attempt = useRef({ start, phase, answers });
+  attempt.current = { start, phase, answers };
+  useEffect(
+    () => () => {
+      const { start, phase, answers } = attempt.current;
+      if (start && phase < 3)
+        posthog.capture("exam_abandoned", {
+          section: labels[phase],
+          answered_count: Object.keys(answers).length,
+        });
+    },
+    [],
+  );
   useEffect(() => {
     if (!start || phase === 3) return;
     const t = setInterval(

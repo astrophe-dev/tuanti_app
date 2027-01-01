@@ -13,6 +13,7 @@ import {
 import { Panda, Valley } from "./Art";
 import { isNight, type Profile } from "./player";
 import { type Requester } from "./session";
+import posthog from "./posthog";
 import "./style.css";
 import "./platform.css";
 const Arcade = lazy(() => import("./Arcade"));
@@ -37,6 +38,10 @@ class SessionBoundary extends Component<
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+  // Errors caught by a boundary never reach the global handler.
+  componentDidCatch(error: unknown) {
+    posthog.captureException(error);
   }
   render() {
     return this.state.failed ? (

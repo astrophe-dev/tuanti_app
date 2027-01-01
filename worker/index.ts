@@ -1,8 +1,9 @@
 import { createClerkClient } from "@clerk/backend";
-import type { D1Database } from "@cloudflare/workers-types";
+import type { D1Database, ExecutionContext } from "@cloudflare/workers-types";
 import { z } from "zod";
 import { EventSchema } from "../src/events.ts";
 import { player, ranks, type MetricsEnv } from "./players.ts";
+import { serviceLog } from "./logs.ts";
 type Env = MetricsEnv & {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
   DB: D1Database;
@@ -90,7 +91,7 @@ export async function progress(
   return reply(200, { saved: true });
 }
 export default {
-  async fetch(req: Request, env: Env) {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext) {
     const path = new URL(req.url).pathname;
     const asset = path.startsWith("/private/") || path.startsWith("/audio/");
     if (
@@ -128,10 +129,21 @@ export default {
           return reply(415);
         const body = await req.json().catch(() => null);
         if (!body) return reply(400);
-        return reply(...(await player(env.DB, owner, env, body)));
+        const result = await player(env.DB, owner, env, body);
+        // 502 means PostHog rejected a forwarded activity event.
+        if (result[0] === 502)
+          serviceLog(env, ctx, "warn", "activity forward rejected", {
+            route: path,
+            method: req.method,
+          });
+        return reply(...result);
       }
       return await progress(req, env.DB, owner);
     } catch {
+      serviceLog(env, ctx, "error", "api request failed", {
+        route: path,
+        method: req.method,
+      });
       return reply(503);
     }
   },

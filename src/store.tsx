@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { getAllEntries, KV_STORE, putRecord } from "./idb";
 import { merge, EventSchema, type Log, type Entry } from "./events";
 import { z } from "zod";
+import posthog from "./posthog";
 const page = z.strictObject({
   events: z.array(EventSchema).max(200),
   more: z.boolean(),
@@ -66,7 +67,8 @@ export function Journal({
     const controller = new AbortController();
     const { signal } = controller;
     let cursor = 0,
-      busy = false;
+      busy = false,
+      failing = false;
     const known = new Set<string>();
     async function api(route: string, body?: Entry[]) {
       const jwt = await credential.current?.();
@@ -88,6 +90,7 @@ export function Journal({
     async function sync() {
       if (busy || signal.aborted) return;
       busy = true;
+      let phase = "pull";
       try {
         let more = true;
         while (more) {
@@ -102,6 +105,7 @@ export function Journal({
           cursor = result.after;
           more = result.more;
         }
+        phase = "push";
         const pending = latest.current?.filter((e) => !known.has(e.id)) ?? [];
         for (let i = 0; i < pending.length; i += 40) {
           const group = pending.slice(i, i + 40);
@@ -109,8 +113,15 @@ export function Journal({
           group.forEach((e) => known.add(e.id));
         }
         status(false);
+        if (failing) posthog.logger.info("progress sync recovered");
+        failing = false;
       } catch {
-        if (!signal.aborted) status(true);
+        if (!signal.aborted) {
+          status(true);
+          // Log once per outage, not on every retry.
+          if (!failing) posthog.logger.warn("progress sync failed", { phase });
+          failing = true;
+        }
       } finally {
         busy = false;
       }
