@@ -1,5 +1,6 @@
 import { useContext, useState, useEffect } from "react";
 import { Session } from "./session";
+import posthog from "./posthog";
 import {
   adjectives,
   nouns,
@@ -100,6 +101,12 @@ export default function Studio() {
       const fresh = await request(a);
       update(fresh);
       if (a.action === "buy") track("purchase");
+      if (a.action === "wear")
+        posthog.capture("outfit_equipped", { outfit: a.item });
+      if (a.action === "profile") {
+        if (!a.visible) posthog.capture("leaderboard_left");
+        else if (!p.visible) posthog.capture("leaderboard_joined");
+      }
       await refresh();
     } catch (e) {
       fail(e instanceof Error ? e.message : "Could not save.");

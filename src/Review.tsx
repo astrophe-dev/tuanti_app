@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Icon } from "./Art";
+import posthog from "./posthog";
 import {
   batch,
   distractors,
@@ -69,11 +70,22 @@ function Session({ events, record, more }: Log & { more: () => void }) {
         max={plan.queue.length}
         value={plan.queue.length - queue.length}
       />
-      <Card key={word.id} {...{ events, record, word }} />
+      <Card
+        key={word.id}
+        {...{ events, record, word }}
+        batchSize={plan.queue.length}
+        last={queue.length === 1}
+      />
     </section>
   );
 }
-function Card({ events, record, word }: Log & { word: Word }) {
+function Card({
+  events,
+  record,
+  word,
+  batchSize,
+  last,
+}: Log & { word: Word; batchSize: number; last: boolean }) {
   const [options] = useState(() => distractors(word, deck));
   const [shown, reveal] = useState(false);
   const [sound, setSound] = useState<"ready" | "playing" | "heard" | "failed">(
@@ -101,6 +113,9 @@ function Card({ events, record, word }: Log & { word: Word }) {
     if (locked.current || !shown) return;
     locked.current = true;
     record({ ...stamp(), kind: "review", word: word.id, rating, turn });
+    posthog.capture("review_card_graded", { rating });
+    if (last)
+      posthog.capture("review_batch_completed", { card_count: batchSize });
   }
   return (
     <>

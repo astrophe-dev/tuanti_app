@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Panda, Icon } from "../Art";
+import posthog from "../posthog";
 import { useContext } from "react";
 import { Session, useTicket } from "../session";
 import { deck } from "../Review";
@@ -577,7 +578,10 @@ export default function Night({ game, events, record, review, trail }: Props) {
       word: item.id,
       clean,
     });
-    if (last) set("end");
+    if (last) {
+      posthog.capture("night_game_completed", { game });
+      set("end");
+    }
   }
   return (
     <div

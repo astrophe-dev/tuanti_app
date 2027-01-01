@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon, Panda } from "./Art";
+import posthog from "./posthog";
 import { useContext } from "react";
 import { useTicket, Session } from "./session";
 import { type Log, stamp } from "./events";
@@ -185,6 +186,11 @@ function Arena({
       bonus ? "Quick catch! +1 star" : misses ? "You found it!" : "Caught it!",
     );
     const next = history([...events, event], stage);
+    if (!next.solved)
+      posthog.capture("rain_stage_completed", {
+        stage: stage + 1,
+        calm_mode: calm,
+      });
     timer.current = window.setTimeout(
       () => {
         if (!next.solved) {

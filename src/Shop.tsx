@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext, useRef } from "react";
 import { Panda } from "./Art";
+import posthog from "./posthog";
 import { Portrait, Skyline } from "./night/Illustration";
 import { deck } from "./Review";
 import { Listen } from "./Listen";
@@ -431,6 +432,10 @@ export default function Shop({
     if (state.remaining.length === 1) {
       const last = state.shift === shifts.length - 1;
       set(last ? "end" : "brief");
+      posthog.capture("service_shift_completed", {
+        shift: state.shift + 1,
+        relaxed_mode: calm,
+      });
       if (last) track("complete", 4);
       window.scrollTo(0, 0);
     }

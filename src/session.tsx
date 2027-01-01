@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Profile, ActionData, Metric } from "./player";
+import { setAnalyticsConsent } from "./posthog";
 export type Requester = (action?: ActionData, rank?: boolean) => Promise<any>;
 type State = {
   profile: Profile;
@@ -27,6 +28,10 @@ export function Provider({
 }) {
   const [profile, update] = useState(initial);
   useEffect(() => update(initial), [initial]);
+  useEffect(() => {
+    setAnalyticsConsent(profile.consent === 1);
+    return () => setAnalyticsConsent(false);
+  }, [profile.consent]);
   const [session] = useState(() => crypto.randomUUID());
   const track = useCallback(
     (name: Metric, game = 0, level = 0) => {
