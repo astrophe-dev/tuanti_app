@@ -13,7 +13,17 @@ const games = [
   "Switchboard",
   "Grand Festival",
 ];
-type Page = "home" | "levels" | "world" | "rain" | "review" | "progress";
+type Page =
+  | "home"
+  | "levels"
+  | "world"
+  | "rain"
+  | "review"
+  | "progress"
+  | "intro"
+  | "guide";
+const routes = ["rain", "intro", "guide"] as const;
+const Night = lazy(() => import("./night/Night"));
 import { Rain } from "./Rain";
 import { Review } from "./Review";
 import { Progress } from "./Progress";
@@ -28,6 +38,8 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
     levels: "home",
     world: "levels",
     rain: "world",
+    intro: "world",
+    guide: "world",
     review: "home",
     progress: "home",
   };
@@ -63,7 +75,11 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
           </button>
         )}
       </header>
-      <main key={page} tabIndex={-1} className={page}>
+      <main
+        key={page}
+        tabIndex={-1}
+        className={page === "guide" ? "nightGuide" : page}
+      >
         {page === "home" ? (
           <div className="lobby">
             <section>
@@ -119,19 +135,41 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
               {games.map((game, i) => (
                 <button
                   key={game}
-                  disabled={i > 0}
+                  disabled={i >= routes.length}
                   className={!i ? "primary" : ""}
-                  onClick={() => go("rain")}
+                  onClick={() => go(routes[i])}
                 >
                   <b>{i + 1}</b>
                   {game}
-                  <Icon name={i ? "lock" : "rain"} />
+                  <Icon
+                    name={
+                      i === 0
+                        ? "rain"
+                        : i === 1
+                          ? "user"
+                          : i === 2
+                            ? "next"
+                            : "lock"
+                    }
+                  />
                 </button>
               ))}
             </div>
           </section>
         ) : page === "rain" ? (
           <Rain {...log} />
+        ) : page === "intro" || page === "guide" ? (
+          <Suspense
+            fallback={<section className="panel">Opening the venue…</section>}
+          >
+            <Night
+              key={page}
+              {...log}
+              game={page === "intro" ? 2 : 3}
+              review={() => go("review")}
+              trail={() => go("world")}
+            />
+          </Suspense>
         ) : page === "review" ? (
           <Review {...log} />
         ) : (
