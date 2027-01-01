@@ -2,7 +2,9 @@ import { createClerkClient } from "@clerk/backend";
 import type { D1Database } from "@cloudflare/workers-types";
 import { z } from "zod";
 import { EventSchema } from "../src/events.ts";
-type Env = {
+import { player, ranks, type MetricsEnv } from "./players.ts";
+type Env = MetricsEnv & {
+  ASSETS: { fetch: (r: Request) => Promise<Response> };
   DB: D1Database;
   APP_ENV: "development" | "production";
   APP_ORIGIN?: string;
@@ -33,16 +35,14 @@ async function session(req: Request, env: Env) {
     return null;
   if (
     new URL(req.url).origin !== origin ||
-    !/^Bearer [^\s]+$/.test(req.headers.get("Authorization") ?? "")
+    (!req.headers.has("Cookie") && !req.headers.has("Authorization"))
   )
     return null;
   const client = createClerkClient({ secretKey, publishableKey });
-  const auth = await client.authenticateRequest(
-    new Request(req.url, {
-      headers: { Authorization: req.headers.get("Authorization")! },
-    }),
-    { acceptsToken: "session_token", authorizedParties: [origin] },
-  );
+  const auth = await client.authenticateRequest(req, {
+    acceptsToken: "session_token",
+    authorizedParties: [origin],
+  });
   if (!auth.isAuthenticated) return null;
   const { userId, sessionId, sessionClaims } = auth.toAuth();
   return userId && sessionId && sessionClaims?.azp === origin ? userId : null;
@@ -91,7 +91,13 @@ export async function progress(
 }
 export default {
   async fetch(req: Request, env: Env) {
-    if (new URL(req.url).pathname !== "/api/progress") return reply(404);
+    const path = new URL(req.url).pathname;
+    const asset = path.startsWith("/private/") || path.startsWith("/audio/");
+    if (
+      !asset &&
+      !["/api/progress", "/api/player", "/api/ranks"].includes(path)
+    )
+      return reply(404);
     if (
       req.headers.has("Origin") &&
       req.headers.get("Origin") !== env.APP_ORIGIN
@@ -99,8 +105,31 @@ export default {
       return reply(403);
     const owner = await session(req, env).catch(() => null);
     if (!owner) return reply(401);
+    if (asset) {
+      if (!["GET", "HEAD"].includes(req.method)) return reply(405);
+      const response = await env.ASSETS.fetch(req);
+      const headers = new Headers(response.headers);
+      headers.set("Cache-Control", "private, no-store");
+      return new Response(response.body, { status: response.status, headers });
+    }
     if (req.headers.get("X-Profile") !== owner) return reply(403);
     try {
+      if (path === "/api/ranks")
+        return req.method === "GET"
+          ? reply(200, await ranks(env.DB))
+          : reply(405);
+      if (path === "/api/player") {
+        if (req.method === "GET")
+          return reply(...(await player(env.DB, owner, env)));
+        if (req.method !== "POST") return reply(405);
+        const size = Number(req.headers.get("Content-Length"));
+        if (!(size > 0 && size <= 1024)) return reply(413);
+        if (req.headers.get("Content-Type") !== "application/json")
+          return reply(415);
+        const body = await req.json().catch(() => null);
+        if (!body) return reply(400);
+        return reply(...(await player(env.DB, owner, env, body)));
+      }
       return await progress(req, env.DB, owner);
     } catch {
       return reply(503);

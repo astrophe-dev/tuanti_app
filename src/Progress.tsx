@@ -5,6 +5,7 @@ import type { Entry } from "./events";
 import { stopAudio, pronounce } from "../packages/voice";
 import { useDeviceVoice } from "./Listen";
 import "./wall.css";
+import Zoom from "./Zoom";
 const sizes = [300, 200, 500, 1000, 1600, 1800, 5600];
 export function Progress({ events }: { events: Entry[] }) {
   const [pick, set] = useState(0);
@@ -101,26 +102,32 @@ export function Progress({ events }: { events: Entry[] }) {
               <rect width="100%" height="100%" fill={`url(#s${i})`} />
             </svg>
           ) : (
-            <div className="pixels">
-              {values.map((v, n) => (
-                <button
-                  key={n}
-                  title={deck[n].simplified}
-                  aria-label={`${deck[n].simplified}, ${v} recall points`}
-                  tabIndex={pick === n ? 0 : -1}
-                  aria-pressed={pick === n}
-                  onClick={() => show(n)}
-                  style={{
-                    background: [
-                      encountered.has(n + 1) ? "#9bdec3" : "#dbe2c9",
-                      "#a0d988",
-                      "#48af66",
-                      "#107359",
-                    ][Math.min(3, v)],
-                  }}
-                />
-              ))}
-            </div>
+            <Zoom>
+              <div className="pixels">
+                {values.map((v, n) => (
+                  <button
+                    key={n}
+                    title={deck[n].simplified}
+                    aria-label={`${deck[n].simplified}, ${v} recall points`}
+                    tabIndex={pick === n ? 0 : -1}
+                    aria-pressed={pick === n}
+                    data-known={v >= 3}
+                    lang="zh-Hans"
+                    onClick={() => show(n)}
+                    style={{
+                      background: [
+                        encountered.has(n + 1) ? "#9bdec3" : "#dbe2c9",
+                        "#a0d988",
+                        "#48af66",
+                        "#107359",
+                      ][Math.min(3, v)],
+                    }}
+                  >
+                    {deck[n].simplified}
+                  </button>
+                ))}
+              </div>
+            </Zoom>
           )}
         </article>
       ))}

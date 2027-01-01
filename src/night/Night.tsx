@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Panda, Icon } from "../Art";
+import { useContext } from "react";
+import { Session, useTicket } from "../session";
 import { deck } from "../Review";
 import { stopAudio } from "../../packages/voice";
 import { Listen } from "../Listen";
@@ -130,8 +132,9 @@ function Welcoming({
             <div className="tip">
               <Panda />
               <p>
-                Read their passes, not their faces. Tap a Chinese clue for its
-                meaning.
+                Read the Chinese clue. Tap it for help, then pick one of three
+                guests by their pass, not their face. Use 1–3 or tap. Try again
+                if needed, then choose Continue to save.
               </p>
             </div>
             <button className="primary" onClick={() => start(emptyProfile)}>
@@ -353,6 +356,8 @@ function Booth({
   const [help, reveal] = useState(false);
   const sent = useRef(false);
   const target = isIntro ? id : 0;
+  const session = useContext(Session);
+  const award = useTicket(game, step, String(id));
   const scene = Math.floor(step / 9);
   const location = isIntro
     ? cue.code
@@ -371,6 +376,8 @@ function Booth({
   }
   function choose(value: number) {
     if (found || missing.includes(value)) return;
+    award(isIntro ? String(value) : request.roles[value]);
+    if (value !== target) session?.track("mistake", game);
     if (value === target) solve(true);
     else setMissing([...missing, value]);
   }
@@ -467,6 +474,31 @@ function Booth({
         ) : (
           <>
             <h3>{request.line}</h3>
+            {[0, 1, 2, 3, 4, 8, 13, 18, 22, 23, 24, 25].includes(step) && (
+              <div className="tip grammar">
+                <Panda />
+                <p>
+                  {
+                    (
+                      {
+                        0: "我的 means “my”. Put the person who owns something before 的, then the relationship.",
+                        1: "见到 means to meet or see someone. The person you’re looking for comes after the verb.",
+                        2: "了 marks the event here. 吗 turns the statement into a yes-or-no question.",
+                        3: "Brother terms distinguish age. Look for 弟弟 for a younger brother, 哥哥 for an older one.",
+                        4: "朋友 means friend. 男朋友 and 女朋友 usually mean a romantic partner.",
+                        8: "家 can mean home or family. The ride is a clue to which meaning fits.",
+                        13: "孩子 can refer to one child or several. The situation tells you how many.",
+                        18: "Titles like 女士 or 先生 follow the family name in Chinese.",
+                        22: "人 means person. A number normally needs a measure word before a person.",
+                        23: "住 describes living or staying somewhere. Look for a place, not a job.",
+                        24: "见 is the action of seeing or meeting. Look for a meeting, not an object.",
+                        25: "好看 can describe something that looks good or a film worth watching.",
+                      } as Record<number, string>
+                    )[step]
+                  }
+                </p>
+              </div>
+            )}
             <div className="question" lang="zh-Hans">
               {guideQuestion && text([146, 88, 29, 221, 30])}
               <button onClick={() => reveal(true)} disabled={show}>

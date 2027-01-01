@@ -1,203 +1,179 @@
-import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Icon, Panda, Valley } from "./Art";
+import { ClerkProvider, SignInButton, UserButton, useAuth } from "@clerk/react";
+import {
+  lazy,
+  Suspense,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  type ReactNode,
+} from "react";
+import { Panda, Valley } from "./Art";
+import { isNight, type Profile } from "./player";
+import { type Requester } from "./session";
 import "./style.css";
-const levels = ["1", "2", "3", "4", "5", "6", "7–9"];
-const games = [
-  "Rain of Sounds",
-  "Introduce Yourself",
-  "The Guide",
-  "Resto-Shop",
-  "Delivery",
-  "Busy Day",
-  "Switchboard",
-  "Grand Festival",
-];
-type Page =
-  | "home"
-  | "levels"
-  | "world"
-  | "rain"
-  | "review"
-  | "progress"
-  | "intro"
-  | "guide";
-const routes = ["rain", "intro", "guide"] as const;
-const Night = lazy(() => import("./night/Night"));
-import { Rain } from "./Rain";
-import { Review } from "./Review";
-import { Progress } from "./Progress";
-import { Journal } from "./store";
-import type { Log } from "./events";
-import { lazy, Suspense, type ReactNode } from "react";
-function App({ account, ...log }: Log & { account?: ReactNode }) {
-  const [page, go] = useState<Page>("home");
-  const [info, setInfo] = useState("");
-  const parent: Record<Page, Page> = {
-    home: "home",
-    levels: "home",
-    world: "levels",
-    rain: "world",
-    intro: "world",
-    guide: "world",
-    review: "home",
-    progress: "home",
-  };
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true });
-  }, [page]);
+import "./platform.css";
+const Arcade = lazy(() => import("./Arcade"));
+function Gate({ children }: { children: ReactNode }) {
   return (
     <>
       <Valley />
-      <header>
-        <button className="bare" onClick={() => go(parent[page])}>
-          {page === "home" ? (
-            <>
-              <Icon name="leaf" /> Mandarin Arcade
-            </>
-          ) : (
-            <>
-              <Icon name="back" /> Back
-            </>
-          )}
-        </button>
-        {account ?? (
-          <button
-            className="small"
-            onClick={() =>
-              setInfo(
-                "Sign-in isn’t configured. You can play as a guest. Your progress stays in this browser.",
-              )
-            }
-          >
-            <Icon name="user" /> Sign in
-          </button>
-        )}
-      </header>
-      <main
-        key={page}
-        tabIndex={-1}
-        className={page === "guide" ? "nightGuide" : page}
-      >
-        {page === "home" ? (
-          <div className="lobby">
-            <section>
-              <h1>
-                HSK <em>Grove</em>
-              </h1>
-              <p>Grow your Mandarin, one game at a time.</p>
-              <nav>
-                <button className="primary" onClick={() => go("levels")}>
-                  <Icon name="play" />
-                  Play
-                </button>
-                <button onClick={() => go("review")}>
-                  <Icon name="book" />
-                  Review
-                </button>
-                <button onClick={() => go("progress")}>
-                  <Icon name="grid" />
-                  Progress map
-                </button>
-              </nav>
-            </section>
-            <div className="islet">
-              <div className="ground" />
-              <Panda />
-              <i>✦</i>
-              <i>✦</i>
-            </div>
-          </div>
-        ) : page === "levels" ? (
-          <section className="panel narrow">
-            <small>PLAY</small>
-            <h2>Choose your level</h2>
-            <div className="list">
-              {levels.map((l, i) => (
-                <button
-                  key={l}
-                  disabled={i !== 0}
-                  className={!i ? "primary" : ""}
-                  onClick={() => go("world")}
-                >
-                  HSK {l} <span>{i ? "Coming soon" : "300 words"}</span>
-                  <Icon name={i ? "lock" : "next"} />
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : page === "world" ? (
-          <section className="panel">
-            <small>HSK 1 • 8 GAMES</small>
-            <h2>The bamboo trail</h2>
-            <div className="trail">
-              {games.map((game, i) => (
-                <button
-                  key={game}
-                  disabled={i >= routes.length}
-                  className={!i ? "primary" : ""}
-                  onClick={() => go(routes[i])}
-                >
-                  <b>{i + 1}</b>
-                  {game}
-                  <Icon
-                    name={
-                      i === 0
-                        ? "rain"
-                        : i === 1
-                          ? "user"
-                          : i === 2
-                            ? "next"
-                            : "lock"
-                    }
-                  />
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : page === "rain" ? (
-          <Rain {...log} />
-        ) : page === "intro" || page === "guide" ? (
-          <Suspense
-            fallback={<section className="panel">Opening the venue…</section>}
-          >
-            <Night
-              key={page}
-              {...log}
-              game={page === "intro" ? 2 : 3}
-              review={() => go("review")}
-              trail={() => go("world")}
-            />
-          </Suspense>
-        ) : page === "review" ? (
-          <Review {...log} />
-        ) : (
-          <Progress events={log.events} />
-        )}
+      <main>
+        <section className="panel narrow gate">
+          <Panda />
+          <h2>HSK Grove</h2>
+          {children}
+        </section>
       </main>
-      {page === "home" && (
-        <footer>
-          <button
-            className="bare"
-            onClick={() =>
-              setInfo(
-                "Tuántuan by the HSK Grove team. Mandarin syllables: 數位發展部, CNS11643 / dataset 5961, Open Government Data License 1.0, via carr-engineering. Community vocabulary, pending native review.",
-              )
-            }
-          >
-            Credits
-          </button>
-        </footer>
+    </>
+  );
+}
+function Login() {
+  const { userId, isLoaded, getToken } = useAuth();
+  const ref = useRef(getToken);
+  ref.current = getToken;
+  const [profile, set] = useState<{ owner: string; data: Profile }>();
+  const [error, fail] = useState(false);
+  const [retry, refresh] = useState(0);
+  const request = useCallback<Requester>(
+    async (action, rank) => {
+      if (!userId) throw Error("Sign in required");
+      const token = await ref.current();
+      if (!token) throw Error("Session expired");
+      const response = await fetch(rank ? "/api/ranks" : "/api/player", {
+        method: action ? "POST" : "GET",
+        credentials: "omit",
+        headers: {
+          Authorization: "Bearer " + token,
+          "X-Profile": userId,
+          ...(action ? { "Content-Type": "application/json" } : {}),
+        },
+        body: action ? JSON.stringify(action) : undefined,
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (response.status === 401) fail(true);
+        throw Error(result.message || "Could not connect. Try again.");
+      }
+      return result;
+    },
+    [userId],
+  );
+  useEffect(() => {
+    let live = true;
+    set(undefined);
+    fail(false);
+    if (!userId) return;
+    const verify = () =>
+      request()
+        .then((data) => {
+          if (live) {
+            set({ owner: userId, data });
+            fail(false);
+          }
+        })
+        .catch(() => {
+          if (live) fail(true);
+        });
+    void verify();
+    const id = setInterval(verify, 60000);
+    return () => {
+      live = false;
+      clearInterval(id);
+    };
+  }, [userId, request, retry]);
+  if (!isLoaded) return <Gate>Checking your session…</Gate>;
+  if (!userId)
+    return (
+      <Gate>
+        <p>Sign in to play, review and keep your progress.</p>
+        <SignInButton mode="modal">
+          <button className="primary">Sign in</button>
+        </SignInButton>
+      </Gate>
+    );
+  if (error)
+    return (
+      <Gate>
+        <p>
+          We couldn’t verify your session. Check your connection and account
+          settings.
+        </p>
+        <button onClick={() => refresh(retry + 1)}>Retry</button>
+        <UserButton />
+      </Gate>
+    );
+  if (profile?.owner !== userId) return <Gate>Opening your grove…</Gate>;
+  return (
+    <Suspense fallback={<Gate>Loading your games…</Gate>}>
+      <Arcade
+        key={userId}
+        owner={userId}
+        token={() => getToken()}
+        request={request}
+        initial={profile.data}
+        account={<UserButton />}
+      />
+    </Suspense>
+  );
+}
+function Root() {
+  const [privacy, set] = useState(false);
+  useEffect(() => {
+    const update = () =>
+      document.documentElement.classList.toggle(
+        "afterDark",
+        isNight(new Date().getHours()),
+      );
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const key = document.querySelector<HTMLMetaElement>(
+    "meta[name=clerk-public]",
+  )?.content;
+  return (
+    <>
+      {key ? (
+        <ClerkProvider publishableKey={key}>
+          <Login />
+        </ClerkProvider>
+      ) : (
+        <Gate>
+          <p>
+            Sign-in is required. The local Clerk instance hasn’t been configured
+            yet.
+          </p>
+        </Gate>
       )}
-      {info && (
+      <footer className="legal">
+        <button className="bare" onClick={() => set(true)}>
+          Privacy
+        </button>
+      </footer>
+      {privacy && (
         <dialog
-          ref={(el) => {
-            if (el && !el.open) el.showModal();
+          ref={(d) => {
+            if (d && !d.open) d.showModal();
           }}
-          onClose={() => setInfo("")}
+          onClose={() => set(false)}
         >
-          <p>{info}</p>
+          <h2>Privacy</h2>
+          <p>
+            Clerk handles sign-in. We keep progress on this device and under
+            your account on our server. Your coin balance, purchases and
+            settings are private. Only a nickname, outfit and earned score
+            appear if you join the leaderboard. Leave it at any time in Panda
+            Studio.
+          </p>
+          <p>
+            Optional PostHog EU analytics uses a random visit ID and activity
+            categories only. No email, names, voice, typed answers or recordings
+            are sent. No session replay. Change your choice in Panda Studio.
+            Device speech is local only. Your practice identity is discarded
+            when you leave the scene.
+          </p>
           <form method="dialog">
             <button>Close</button>
           </form>
@@ -206,17 +182,4 @@ function App({ account, ...log }: Log & { account?: ReactNode }) {
     </>
   );
 }
-const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
-const Account = lazy(() => import("./Account"));
-createRoot(document.getElementById("root")!).render(
-  key ? (
-    <Suspense fallback={<main>Opening your grove…</main>}>
-      <Account
-        publishableKey={key}
-        render={(log, account) => <App {...log} account={account} />}
-      />
-    </Suspense>
-  ) : (
-    <Journal owner="guest">{(log) => <App {...log} />}</Journal>
-  ),
-);
+createRoot(document.getElementById("root")!).render(<Root />);

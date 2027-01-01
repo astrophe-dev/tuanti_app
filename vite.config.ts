@@ -12,6 +12,18 @@ export default defineConfig(({ command, mode }) => {
     define: { __DECK__: JSON.stringify(deck) },
     plugins: [
       {
+        name: "clerk-public-config",
+        transformIndexHtml() {
+          return [
+            {
+              tag: "meta",
+              attrs: { name: "clerk-public", content: key || "" },
+              injectTo: "head",
+            },
+          ];
+        },
+      },
+      {
         name: "approved-clips",
         apply: "build",
         generateBundle() {
@@ -32,6 +44,14 @@ export default defineConfig(({ command, mode }) => {
       outDir: mode === "production" ? "dist/tuanti/release" : "dist/tuanti/dev",
       reportCompressedSize: false,
       sourcemap: false,
+      rollupOptions: {
+        output: {
+          chunkFileNames: (chunk) =>
+            chunk.name === "Account"
+              ? "assets/[name]-[hash].js"
+              : "private/[name]-[hash].js",
+        },
+      },
     },
   };
 });

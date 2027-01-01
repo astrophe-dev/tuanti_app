@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon, Panda } from "./Art";
+import { useContext } from "react";
+import { useTicket, Session } from "./session";
 import { type Log, stamp } from "./events";
 import { speak, stopAudio } from "../packages/voice";
 import { stages, history, goal, marked, round, tips, waveSize } from "./rounds";
@@ -107,6 +109,11 @@ function Arena({
 }: Log & Speed & { stage: number; leave: () => void }) {
   const stats = history(events, stage);
   const [r, set] = useState(() => round(stage, stats));
+  const award = useTicket(1, stage, r.answer);
+  const session = useContext(Session);
+  useEffect(() => {
+    session?.track("level", 1, stage + 1);
+  }, [stage]);
   const [phase, update] = useState<Phase>("ready");
   const [misses, miss] = useState(0);
   const [message, say] = useState("");
@@ -152,6 +159,8 @@ function Arena({
     if (phase !== "live" || answered.current) return;
     answered.current = true;
     const correct = sound === r.answer;
+    award(stage === 0 ? sound.slice(-1) : sound);
+    if (!correct) session?.track("mistake", 1, stage + 1);
     const bonus = !calm && !misses && performance.now() - start.current < 3500;
     const event = {
       ...stamp(),

@@ -4,7 +4,11 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./dist/arcade/dev", "run_worker_first": ["/api/*"] },
+  "assets": {
+    "directory": "./dist/tuanti/dev",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/private/*", "/audio/*"],
+  },
   "vars": { "APP_ENV": "development" },
   "d1_databases": [
     {
@@ -18,8 +22,9 @@
     "production": {
       "name": "hsk-grove",
       "assets": {
-        "directory": "./dist/arcade/release",
-        "run_worker_first": ["/api/*"],
+        "directory": "./dist/tuanti/release",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*", "/private/*", "/audio/*"],
       },
       "workers_dev": false,
       "preview_urls": false,
