@@ -1,0 +1,11 @@
+{
+  "name":"hsk-grove-local",
+  "main":"worker/index.ts",
+  "compatibility_date":"2026-06-01",
+  "workers_dev":false,
+  "preview_urls":false,
+  "assets":{"directory":"./dist","run_worker_first":["/api/*"]},
+  "vars":{"APP_ENV":"development"},
+  "d1_databases":[{"binding":"DB","database_name":"grove-local","database_id":"local-only","migrations_dir":"migrations"}],
+  "env":{"production":{"name":"hsk-grove","workers_dev":false,"preview_urls":false,"vars":{"APP_ENV":"production"},"d1_databases":[]}}
+}

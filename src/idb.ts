@@ -70,14 +70,14 @@ export async function getAllRecords<T>(storeName: string): Promise<T[]> {
 
 /** Read every key/value pair of a store (keys and values come back in the same order). */
 export async function getAllEntries<T>(
-  storeName: string,
+  storeName: string, prefix:string,
 ): Promise<Array<{ key: IDBValidKey; value: T }>> {
   const db = await openDb();
   try {
     const transaction = db.transaction(storeName, "readonly");
     const store = transaction.objectStore(storeName);
-    const keys = await requestToPromise(store.getAllKeys());
-    const values = await requestToPromise(store.getAll() as IDBRequest<T[]>);
+    const range=IDBKeyRange.bound(prefix,prefix+'\uffff');
+    const [keys,values]=await Promise.all([requestToPromise(store.getAllKeys(range)),requestToPromise(store.getAll(range) as IDBRequest<T[]>)]);
     return keys.map((key, index) => ({ key, value: values[index]! }));
   } finally {
     db.close();
