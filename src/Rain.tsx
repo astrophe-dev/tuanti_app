@@ -20,7 +20,7 @@ function Arena({events,record,calm,slow,stage,leave}:Log&Speed&{stage:number,lea
  const timer=useRef<number>(0);const start=useRef(0);const answered=useRef(true);const reduced=misses>=2;const done=phase==='win'||phase==='finish';
  const tone=Number(r.answer.at(-1));const choices=reduced?r.group.filter(s=>s===r.answer||s===r.group[(r.group.indexOf(r.answer)+1)%r.group.length]):r.group;
  const guided=r.hint||reduced||done;
- const clue=stage===0?tips[tone-1]:stages[stage].tips[r.wave];
+ const clue=stage===0?tips[tone-1]:stages[stage].tips[Math.min(4,stages[stage].groups.findIndex(g=>g.split(' ').includes(r.answer)))];
  async function listen(current=r,wrong=false,slower=reduced){
  answered.current=true;update(wrong?'retry':'playing');
  const result=await speak(current.answer,slower,current.voice);if(result==='cancelled')return;
@@ -43,7 +43,7 @@ function Arena({events,record,calm,slow,stage,leave}:Log&Speed&{stage:number,lea
  const count=phase==='win'&&!stats.solved?goal:stats.solved;
  return <section className="panel arena"><div className="hud"><button className="bare" onClick={leave}><Icon name="grid"/>Stages</button><b>{stages[stage].name}</b><span><Icon name="star"/>{stats.sparks}</span></div>
  <progress max={goal} value={count} aria-label="Sounds caught"/><div className="readout"><span>Wave {r.wave+1} / 5</span><span>{stats.streak} in a row</span><span>{count} / {goal}</span></div>
- <div className="guide" aria-live="polite"><Panda cheer={stats.hits.length}/><p>{phase==='error'?'Couldn’t play that clip. Tap to retry.':message||(r.hint&&stage===0?clue:stages[stage].tips[r.wave])}</p></div>
+ <div className="guide" aria-live="polite"><Panda cheer={stats.hits.length}/><p>{phase==='error'?'Couldn’t play that clip. Tap to retry.':message||(r.hint||stage!==0?clue:stages[stage].tips[r.wave])}</p></div>
  <div className={'field '+(calm?'still ':'')+(reduced?'gentle ':'')+(phase==='win'?'won':'')}>
  <div className="soundbox"><strong aria-live="polite">{guided&&phase!=='ready'?marked(r.answer):phase==='ready'?'Ready?':phase==='live'?'Catch it!':'Listen…'}</strong><button className="small" onClick={()=>void listen()} disabled={!['ready','live','error'].includes(phase)}><Icon name="sound"/>{phase==='ready'?'Start':phase==='error'?'Retry':'Replay'}</button>
  {!calm&&phase==='live'&&!misses&&<div className="clock" aria-label="Speed bonus"><i/></div>}</div>
