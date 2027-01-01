@@ -1,0 +1,17 @@
+.reference/
+.workbuddy-ai/
+.sheet-materials/
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+!.dev.vars.example
+*.log
+*.tsbuildinfo
+*.local.*
+public/audio/
+coverage/
+.qa/
+.DS_Store

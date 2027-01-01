@@ -1,0 +1,301 @@
+﻿id,simplified,pinyin,english,game
+1,爱,ài,to love,festival
+2,八,bā,eight,introduction
+3,爸爸,bàba,father; dad,guide
+4,吧,ba,particle indicating polite suggestion,shared-grammar
+5,白天,báitiān,daytime; during the day; day,busy-day
+6,百,bǎi,hundred,shop
+7,半,bàn,half; semi-; incomplete,shop
+8,包子,bāozi,steamed stuffed bun,shop
+9,杯子,bēizi,cup; glass,shop
+10,本,běn,(a measure word for books),shop
+11,边,biān,side; edge; margin,delivery
+12,病,bìng,illness; disease; to fall ill,festival
+13,不,bù,no; not,shared-grammar
+14,不客气,bú kèqi,you are welcome; don't mention it,introduction
+15,不要,búyào,don't!; must not,shared-grammar
+16,菜,cài,dish; vegetable; food,shop
+17,茶,chá,tea,shop
+18,唱,chàng,to sing; to call loudly; to chant,festival
+19,超市,chāoshì,supermarket,shop
+20,车,chē,car; vehicle; machine,delivery
+21,吃,chī,to eat,shop
+22,出租车,chūzūchē,taxi; cab,delivery
+23,穿,chuān,to wear; to put on; to penetrate,shop
+24,打电话,dǎ diànhuà,make a phone call,switchboard
+25,大,dà,big,festival
+26,大家,dàjiā,everyone,shared-grammar
+27,大学,dàxué,university; college,delivery
+28,大学生,dàxuéshēng,university student; college student,switchboard
+29,到,dào,arrive (at a place); until (a time),delivery
+30,的,de,'s (possessive particle),shared-grammar
+31,弟弟,dìdi,younger brother,guide
+32,第,dì,prefix for ordinal numbers (e.g. 第一 first),busy-day
+33,点,diǎn,dot; point; o'clock,busy-day
+34,电话,diànhuà,telephone; phone call; phone number,switchboard
+35,电脑,diànnǎo,computer,switchboard
+36,电视,diànshì,television,festival
+37,电影,diànyǐng,film; movie,festival
+38,电影院,diànyǐngyuàn,cinema; movie theater,delivery
+39,店,diàn,inn; old-style hotel; (bound form) shop,shop
+40,东西,dōngxi,thing; anything,shop
+41,都,dōu,all; both; even,shared-grammar
+42,读,dú,to read; to study,switchboard
+43,读书,dúshū,to read a book; to study; to attend school,switchboard
+44,对,duì,correct; a pair; to face,shared-grammar
+45,对不起,duìbuqǐ,sorry; excuse me,introduction
+46,多,duō,many; much; more,festival
+47,多少,duōshao,how many; how much,shared-grammar
+48,儿子,érzi,son,guide
+49,二,èr,two,introduction
+50,饭,fàn,cooked rice; meal,shop
+51,饭店,fàndiàn,restaurant; hotel,shop
+52,房间,fángjiān,room,delivery
+53,飞机,fēijī,airplane,delivery
+54,非常,fēicháng,extremely; extraordinary; very,shared-grammar
+55,分,fēn,divide; fraction; minute,busy-day
+56,分钟,fēnzhōng,minute,busy-day
+57,高兴,gāoxìng,happy,introduction
+58,哥哥,gēge,older brother,guide
+59,歌,gē,song; (bound form) to sing,festival
+60,个,gè,(general measure word),shop
+61,给,gěi,to give; to grant; (passive particle),festival
+62,工作,gōngzuò,work; job; to work,switchboard
+63,公司,gōngsī,company; corporation,delivery
+64,狗,gǒu,dog,guide
+65,贵,guì,expensive; noble; honorable,shop
+66,国,guó,country; nation; state,introduction
+67,还,hái,still; yet; in addition,shared-grammar
+68,孩子,háizi,child; children; son or daughter,guide
+69,汉语,Hànyǔ,Chinese Mandarin,switchboard
+70,汉字,Hànzì,Chinese character(s),switchboard
+71,好,hǎo,good; well; fine,shared-grammar
+72,好吃,hǎochī,tasty,shop
+73,好看,hǎokàn,good-looking; nice-looking; (of a movie; book; TV show etc) good,guide
+74,好听,hǎotīng,pleasant to hear,festival
+75,好玩儿,hǎowánr,fun; amusing; interesting,festival
+76,号,hào,number; date,busy-day
+77,喝,hē,drink,shop
+78,和,hé,and,shared-grammar
+79,很,hěn,very,shared-grammar
+80,后,hòu,back; behind; rear,delivery
+81,回,huí,to return; to go back; (times),delivery
+82,会,huì,can; to be able to; will,shared-grammar
+83,火车,huǒchē,train,delivery
+84,鸡蛋,jīdàn,(chicken) egg,shop
+85,几,jǐ,how many; a few; several,shared-grammar
+86,家,jiā,home; family; house,guide
+87,家人,jiārén,family member,guide
+88,见,jiàn,to see; to meet; to appear (to be sth),guide
+89,件,jiàn,(measure word for things; clothes; and items),shop
+90,饺子,jiǎozi,dumpling; potsticker,shop
+91,叫,jiào,call; is called,introduction
+92,姐姐,jiějie,older sister,guide
+93,今年,jīnnián,this year,busy-day
+94,今天,jīntiān,today,busy-day
+95,九,jiǔ,nine,introduction
+96,觉得,juéde,feel; think,festival
+97,开,kāi,to open; to start; to operate,delivery
+98,开车,kāichē,to drive a car (or train etc),delivery
+99,看,kàn,see; watch,switchboard
+100,看病,kànbìng,to visit a doctor; to see a patient,festival
+101,看见,kànjiàn,to see; to catch sight of,switchboard
+102,可以,kěyǐ,can; may; possible,shared-grammar
+103,课,kè,class; subject; lesson,switchboard
+104,口,kǒu,mouth,guide
+105,块,kuài,piece; lump; (measure word for money),shop
+106,来,lái,come,delivery
+107,老师,lǎoshī,teacher,switchboard
+108,了,le,(particle: completed action / change of state),shared-grammar
+109,冷,lěng,cold,busy-day
+110,里,lǐ,inside; in; (Chinese mile),delivery
+111,两,liǎng,two; 2; both,shop
+112,零,líng,zero; remnant,shop
+113,六,liù,six,introduction
+114,妈妈,māma,mother,guide
+115,吗,ma,(ending word for a question),shared-grammar
+116,买,mǎi,to buy,shop
+117,卖,mài,to sell,shop
+118,忙,máng,busy,festival
+119,猫,māo,cat,guide
+120,没关系,méi guānxi,it doesn't matter; that's all right,introduction
+121,没事,méishì,it's not important; it's nothing; never mind,introduction
+122,没有,méiyǒu,to not have; to not be,shared-grammar
+123,妹妹,mèimei,younger sister,guide
+124,们,men,plural marker for pronouns; and nouns referring to individuals,shared-grammar
+125,米饭,mǐfàn,cooked rice,shop
+126,面包,miànbāo,bread,shop
+127,面条儿,miàntiáor,noodles,shop
+128,名字,míngzi,name,introduction
+129,明年,míngnián,next year,busy-day
+130,明天,míngtiān,tomorrow,busy-day
+131,哪,nǎ,which,shared-grammar
+132,哪个,nǎge,which; who,shared-grammar
+133,哪里,nǎlǐ,where?; somewhere; anywhere,delivery
+134,哪儿,nǎr,where,delivery
+135,哪些,nǎxiē,which ones?; who?; what?,shared-grammar
+136,那,nà,that,shared-grammar
+137,那边,nàbiān,over there; yonder,delivery
+138,那个,nàge,that one; that thing; that (as opposed to this),shared-grammar
+139,那里,nàlǐ,there; that place,delivery
+140,那儿,nàr,there,delivery
+141,那些,nàxiē,those,shared-grammar
+142,男,nán,male,guide
+143,男朋友,nánpéngyou,boyfriend,guide
+144,呢,ne,(question particle),shared-grammar
+145,能,néng,can; to be able to,shared-grammar
+146,你,nǐ,you,shared-grammar
+147,你好,nǐ hǎo,hello; hi,introduction
+148,你们,nǐmen,you (plural),shared-grammar
+149,年,nián,year,busy-day
+150,您,nín,you (polite),shared-grammar
+151,牛奶,niúnǎi,cow's milk,shop
+152,女,nǚ,woman; female,guide
+153,女儿,nǚ’ér,daughter,guide
+154,女朋友,nǚpéngyou,girlfriend,guide
+155,女士,nǚshì,lady; madam; Miss,guide
+156,朋友,péngyou,friend,guide
+157,便宜,piányi,cheap,shop
+158,漂亮,piàoliang,beautiful; pretty (things and girls),guide
+159,苹果,píngguǒ,apple,shop
+160,七,qī,seven,introduction
+161,起床,qǐchuáng,get out of bed,busy-day
+162,千,qiān,one thousand,shop
+163,前,qián,front; forward; ahead,delivery
+164,钱,qián,money,shop
+165,请,qǐng,please; to invite; to treat,introduction
+166,请问,qǐngwèn,Excuse me; may I ask...?,introduction
+167,去,qù,to go,delivery
+168,去年,qùnián,last year,busy-day
+169,热,rè,hot,busy-day
+170,人,rén,people; person; man,guide
+171,认识,rènshi,to know; to recognize; to be acquainted with,introduction
+172,日,rì,sun; day; date,busy-day
+173,三,sān,three,introduction
+174,商店,shāngdiàn,shop; store,shop
+175,上,shàng,up; above; on,delivery
+176,上班,shàngbān,go to work; be on duty,switchboard
+177,上课,shàngkè,to go to class; to attend class; to go to teach a class,switchboard
+178,上午,shàngwǔ,morning,busy-day
+179,上学,shàngxué,to go to school; to attend school,switchboard
+180,少,shǎo,few; little; less,festival
+181,谁,shéi/shuí,who; whom,shared-grammar
+182,什么,shénme,what,shared-grammar
+183,生病,shēngbìng,get sick; fall ill,festival
+184,十,shí,ten,introduction
+185,时候,shíhou,time; moment; when,busy-day
+186,时间,shíjiān,time; period,busy-day
+187,事,shì,matter; thing; item,shared-grammar
+188,是,shì,to be; is; am,shared-grammar
+189,手机,shǒujī,mobile (cell) phone,switchboard
+190,书,shū,book,switchboard
+191,书店,shūdiàn,bookstore,shop
+192,水,shuǐ,water,shop
+193,水果,shuǐguǒ,fruit,shop
+194,睡,shuì,to sleep; to lie down,busy-day
+195,睡觉,shuìjiào,to sleep,busy-day
+196,说,shuō,to say; to speak; to tell,switchboard
+197,说话,shuōhuà,to talk; speak,switchboard
+198,四,sì,four,introduction
+199,岁,suì,years (of age),introduction
+200,他,tā,he,shared-grammar
+201,他们,tāmen,they; them,shared-grammar
+202,它,tā,it,shared-grammar
+203,它们,tāmen,they; them,shared-grammar
+204,她,tā,she,shared-grammar
+205,她们,tāmen,they; them (females),shared-grammar
+206,太,tài,too,shared-grammar
+207,天,tiān,day; sky; heaven,busy-day
+208,天气,tiānqì,weather,busy-day
+209,听,tīng,to listen; to hear,switchboard
+210,听见,tīngjiàn,to hear,switchboard
+211,同学,tóngxué,classmate; schoolmate,switchboard
+212,外,wài,outer; outside; in addition,delivery
+213,外边,wàibian,outside; outer surface; abroad,delivery
+214,玩,wán,to play; have a good time; visit,festival
+215,晚,wǎn,evening; night; late,busy-day
+216,晚饭,wǎnfàn,evening meal; dinner; supper,busy-day
+217,晚上,wǎnshang,evening; night,busy-day
+218,喂,wèi,hello; hey,switchboard
+219,问,wèn,ask; inquire,switchboard
+220,问题,wèntí,question; problem,switchboard
+221,我,wǒ,I,shared-grammar
+222,我们,wǒmen,we; us,shared-grammar
+223,五,wǔ,five,introduction
+224,午饭,wǔfàn,lunch,busy-day
+225,喜欢,xǐhuan,to like,festival
+226,下,xià,down; below; under,delivery
+227,下班,xiàbān,to finish work; to get off work; next service (train; bus etc),switchboard
+228,下课,xiàkè,to finish class; to get out of class; (fig.) (esp. of a sports coach) to be dismissed,switchboard
+229,下午,xiàwǔ,afternoon,busy-day
+230,下雨,xià yǔ,raining,busy-day
+231,先生,xiānsheng,sir Mr,guide
+232,现在,xiànzài,now,busy-day
+233,想,xiǎng,to want; to think; to miss,festival
+234,小,xiǎo,small,festival
+235,小朋友,xiǎopéngyǒu,child,guide
+236,小时,xiǎoshí,hour,busy-day
+237,小学,xiǎoxué,elementary school; primary school,delivery
+238,小学生,xiǎoxuéshēng,primary school student; schoolchild; (fig.) beginner,switchboard
+239,些,xiē,some; a few,shared-grammar
+240,写,xiě,to write,switchboard
+241,谢谢,xièxie,thank you,introduction
+242,新,xīn,new,festival
+243,星期,xīngqī,week,busy-day
+244,星期日,xīngqīrì,Sunday,busy-day
+245,星期天,xīngqītiān,Sunday,busy-day
+246,休息,xiūxi,to rest; take a break,busy-day
+247,学,xué,to learn; to study; to imitate,switchboard
+248,学生,xuéshēng,student,switchboard
+249,学习,xuéxí,learn; study,switchboard
+250,学校,xuéxiào,school,delivery
+251,雪,xuě,snow,busy-day
+252,要,yào,to want; to need; will/shall,shop
+253,也,yě,also; too,shared-grammar
+254,一,yī,one,introduction
+255,一半,yíbàn,half,shop
+256,一点儿,yìdiǎnr,a little; a bit,shared-grammar
+257,一下,yíxià,a little bit/while; one time; once,shared-grammar
+258,一些,yìxiē,some; a few; a little,shared-grammar
+259,衣服,yīfu,clothes; clothing,shop
+260,医生,yīshēng,doctor,festival
+261,医院,yīyuàn,hospital,delivery
+262,椅子,yǐzi,chair,delivery
+263,有,yǒu,have; has; there are,shared-grammar
+264,有的,yǒude,(there are) some (who are...); some (exist),shared-grammar
+265,有点儿,yǒudiǎnr,slightly; a little; somewhat,shared-grammar
+266,有些,yǒuxiē,some; somewhat,shared-grammar
+267,雨,yǔ,rain,busy-day
+268,元,yuán,Chinese monetary unit; dollar; first,shop
+269,月,yuè,month; the moon,busy-day
+270,再,zài,again; once more,shared-grammar
+271,再见,zàijiàn,good-bye,introduction
+272,在,zài,at; in; on,delivery
+273,早,zǎo,early; morning; Good morning!,busy-day
+274,早饭,zǎofàn,breakfast,busy-day
+275,早上,zǎoshang,(early) morning,busy-day
+276,怎么,zěnme,how; why,shared-grammar
+277,怎么样,zěnmeyàng,how about; how is it,shared-grammar
+278,找,zhǎo,try to find; look for; seek,delivery
+279,这,zhè,this,shared-grammar
+280,这边,zhèbiān,this side; here,delivery
+281,这个,zhège,(pronoun) this; (adjective) this,shared-grammar
+282,这里,zhèlǐ,here,delivery
+283,这儿,zhèr,here,delivery
+284,这些,zhèxiē,these,shared-grammar
+285,真,zhēn,real; true; genuine,shared-grammar
+286,正在,zhèngzài,in the process of (doing something); currently,shared-grammar
+287,只,zhī,classifier for birds and certain animals; one of a pair; some utensils,shared-grammar
+288,知道,zhīdào,know; be aware of,switchboard
+289,中国,Zhōngguó,China,introduction
+290,中文,Zhōngwén,Chinese (written) language,switchboard
+291,中午,zhōngwǔ,noon; midday; noonday,busy-day
+292,中学,zhōngxué,middle school,delivery
+293,中学生,zhōngxuéshēng,middle-school student; high school student,switchboard
+294,住,zhù,to live; to stay; to reside,guide
+295,桌子,zhuōzi,desk; table,delivery
+296,字,zì,character; written word,switchboard
+297,昨天,zuótiān,yesterday,busy-day
+298,坐,zuò,to sit; to take (transport),delivery
+299,做,zuò,to do; to make,shop
+300,做饭,zuò fàn,to prepare a meal; to cook,shop
