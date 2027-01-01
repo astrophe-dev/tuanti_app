@@ -19,8 +19,34 @@
     },
   ],
   "env": {
+    "staging": {
+      "name": "hsk-grove-staging",
+      "account_id": "5536a6bf439d4e716d9aab2d40992fed",
+      "assets": {
+        "directory": "./dist/tuanti/dev",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*", "/private/*", "/audio/*"],
+      },
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "APP_ENV": "development",
+        "APP_ORIGIN": "https://debug.tuanti.astrophe.dev",
+        "POSTHOG_HOST": "https://eu.i.posthog.com",
+      },
+      "routes": [{ "pattern": "debug.tuanti.astrophe.dev", "custom_domain": true }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "grove-staging",
+          "database_id": "6aec01ff-abd2-4b2c-9ef3-f7c31731c208",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
     "production": {
       "name": "hsk-grove",
+      "account_id": "aaba6d83469e6983569b8f25cf626ee9",
       "assets": {
         "directory": "./dist/tuanti/release",
         "binding": "ASSETS",
@@ -28,8 +54,20 @@
       },
       "workers_dev": false,
       "preview_urls": false,
-      "vars": { "APP_ENV": "production" },
-      "d1_databases": [],
+      "vars": {
+        "APP_ENV": "production",
+        "APP_ORIGIN": "https://tuanti.app",
+        "POSTHOG_HOST": "https://eu.i.posthog.com",
+      },
+      "routes": [{ "pattern": "tuanti.app", "custom_domain": true }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "grove-production",
+          "database_id": "682339bf-c4fd-48a8-b864-17b5eba793b3",
+          "migrations_dir": "migrations",
+        },
+      ],
     },
   },
 }
