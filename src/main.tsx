@@ -5,7 +5,10 @@ import './style.css';
 const levels=['1','2','3','4','5','6','7–9'];
 const games=['Rain of Sounds','Introduce Yourself','The Guide','Resto-Shop','Delivery','Busy Day','Switchboard','Grand Festival'];
 type Page='home'|'levels'|'world'|'rain'|'review'|'progress';
-function App(){
+import {Rain} from './Rain';
+import {Journal} from './store';
+import type {Log} from './events';
+function App(log:Log){
  const [page,go]=useState<Page>('home'); const [info,setInfo]=useState('');
  const parent:Record<Page,Page>={home:'home',levels:'home',world:'levels',rain:'world',review:'home',progress:'home'};
  useEffect(()=>{window.scrollTo(0,0);document.querySelector<HTMLElement>('main')?.focus({preventScroll:true})},[page]);
@@ -13,8 +16,8 @@ function App(){
  <main key={page} tabIndex={-1} className={page}>{page==='home'?<div className="lobby"><section><h1>HSK <em>Grove</em></h1><p>Grow your Mandarin, one game at a time.</p><nav><button className="primary" onClick={()=>go('levels')}><Icon name="play"/>Play</button><button onClick={()=>go('review')}><Icon name="book"/>Review</button><button onClick={()=>go('progress')}><Icon name="grid"/>Progress map</button></nav></section><div className="islet"><div className="ground"/><Panda/><i>✦</i><i>✦</i></div></div>:
  page==='levels'?<section className="panel narrow"><small>PLAY</small><h2>Choose your level</h2><div className="list">{levels.map((l,i)=><button key={l} disabled={i!==0} className={!i?'primary':''} onClick={()=>go('world')}>HSK {l} <span>{i?'Coming soon':'300 words'}</span><Icon name={i?'lock':'next'}/></button>)}</div></section>:
  page==='world'?<section className="panel"><small>HSK 1 • 8 GAMES</small><h2>The bamboo trail</h2><div className="trail">{games.map((game,i)=><button key={game} disabled={i>0} className={!i?'primary':''} onClick={()=>go('rain')}><b>{i+1}</b>{game}<Icon name={i?'lock':'rain'}/></button>)}</div></section>:
- <section className="panel"><h2>{page==='rain'?games[0]:page}</h2></section>}</main>
+ page==='rain'?<Rain {...log}/>:<section className="panel"><h2>{page}</h2></section>}</main>
  {page==='home'&&<footer><button className="bare" onClick={()=>setInfo('Tuántuan by the HSK Grove team. Mandarin syllables: 數位發展部, CNS11643 / dataset 5961, Open Government Data License 1.0, via carr-engineering. Community vocabulary, pending native review.')}>Credits</button></footer>}
  {info&&<dialog ref={el=>{if(el&&!el.open)el.showModal()}} onClose={()=>setInfo('')}><p>{info}</p><form method="dialog"><button>Close</button></form></dialog>}</>
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(<Journal owner="guest">{log=><App {...log}/>}</Journal>);

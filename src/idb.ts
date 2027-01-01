@@ -47,7 +47,10 @@ export async function putRecord(
     const transaction = db.transaction(storeName, "readwrite");
     const store = transaction.objectStore(storeName);
     const request = key === undefined ? store.put(value) : store.put(value, key);
-    await requestToPromise(request);
+    await new Promise<void>((resolve,reject)=>{
+      transaction.oncomplete=()=>resolve();
+      transaction.onabort=()=>reject(transaction.error ?? request.error);
+    });
   } finally {
     db.close();
   }
